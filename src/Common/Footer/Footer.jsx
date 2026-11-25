@@ -84,8 +84,30 @@ const Footer = () => {
                 </div>
             </div>
 
-            <div className=' w-full  py-4 text-center bg-primaryDark text-white font-semibold text-xl'> © 2025 YumeArc — Made with sparkles, stories & coffee ☕✨
+            <div className='w-full px-4 sm:px-12 pb-10'>
+                <div className='w-full max-w-4xl mx-auto space-y-4 rounded-3xl bg-secondaryDark border border-purpleShadow px-6 py-8 sm:py-10 text-center'>
 
+                    <p className='text-white font-semibold text-lg sm:text-xl'>
+                        © 2026 YumeArc. All rights reserved.
+                    </p>
+
+                    <p className='text-dimText text-base sm:text-lg'>
+                        Operated by{' '}
+                        <a
+                            href='https://devxcloud.com'
+                            target='_blank'
+                            rel='noreferrer noopener'
+                            className='text-[#E0A83A] font-semibold hover:underline transition-all'
+                        >
+                            DevXCloud LLC
+                        </a>
+                    </p>
+
+                    <p className='text-white/90 text-base sm:text-lg'>
+                        Made with sparkles, stories &amp; coffee ☕✨
+                    </p>
+
+                </div>
             </div>
         </div>
     )
