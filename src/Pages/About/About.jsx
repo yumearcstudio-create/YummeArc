@@ -34,7 +34,7 @@ const About = () => {
   }, []);
 
   return (
-    <div className="w-full font-inter overflow-x-hidden">
+    <div className="ya-legacy w-full font-inter overflow-x-hidden">
       <MainNav />
       <Suspense fallback={null}>
         <ComissionForm />
