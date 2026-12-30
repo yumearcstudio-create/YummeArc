@@ -6,9 +6,10 @@ import { useLocation } from 'react-router-dom';
 import { ContextAPI } from '../../GlobalProvider/ContextAPI';
 import { models, identity, worlds } from '../../WebData/gallery';
 
+const prioritize = (items, titles) => [...titles.map(title=>items.find(item=>item.title===title)).filter(Boolean), ...items.filter(item=>!titles.includes(item.title))];
 const groups = [
-  { id: 'characters', title: 'Character models', desc: 'Live2D, 3D, PNGTubers and chibi characters. Each with its own personality.', items: [...models.filter(item=>!item.src.startsWith('https://')), ...models.filter(item=>item.src.startsWith('https://'))], initial: 6 },
-  { id: 'identity', title: 'Stream identity assets', desc: 'Profile art, custom panels, emotes and badges that belong to your world.', items: identity, initial: 6 },
+  { id: 'characters', title: 'Character models', desc: 'Live2D, 3D, PNGTubers and chibi characters.', items: prioritize(models, ['Starlight Encore','The Velvet Stray','Lunari Blue','Bloomstaff Wanderer','Solarius Sage','Elowen Petalweave']), initial: 6 },
+  { id: 'identity', title: 'Stream identity assets', desc: 'Profile art, custom panels, emotes and badges.', items: prioritize(identity, ['The Crimson Lily’s Familiar','Crescent Mischief','The Clockwork Chronicles','Furry 13 piece emote set','Error to Entity: 10 Badge Set','Dragon Chibi Panels']), initial: 6 },
   { id: 'worlds', title: 'Stream worlds & motion', desc: 'Custom screen sets, environments and animated scenes.', items: worlds, initial: 3 }
 ];
 const isVideo = src => /\.(mp4|webm|mov)(\?|$)/i.test(src);
@@ -54,7 +55,7 @@ export default function Portfolio(){
   const {hash}=useLocation();
   useEffect(() => { document.title="Portfolio | Custom VTuber Artwork | YumeArc"; const frame=requestAnimationFrame(()=>hash?document.getElementById(hash.slice(1))?.scrollIntoView():window.scrollTo(0,0));return ()=>cancelAnimationFrame(frame); }, [hash]);
   return <div className="ya-page"><MainNav/><CommissionForm/>
-    <main className="ya-wrap"><section className="ya-inner-hero ya-split-intro"><h1>Every world has<br/>its own <em>story.</em></h1><div><p className="ya-lead">Explore custom characters, stream identities and illustrated worlds. Created by real artists, from scratch.</p><nav className="ya-anchor-nav" aria-label="Portfolio sections">{groups.map(g => <a key={g.id} href={'#'+g.id}>{g.title} ↓</a>)}</nav></div></section>
+    <main className="ya-wrap"><section className="ya-inner-hero ya-split-intro"><h1>Every world has<br/>its own <em>story.</em></h1><div><p className="ya-lead">Browse our character commissions, channel assets, screens and illustrations. Select any project for a closer look.</p><nav className="ya-anchor-nav" aria-label="Portfolio sections">{groups.map(g => <a key={g.id} href={'#'+g.id}>{g.title} ↓</a>)}</nav></div></section>
     {groups.map(group => <GallerySection key={group.id} group={group} open={setItem}/>)}
     <section className="ya-section ya-portfolio-cta"><h2>Ready for your own arc?</h2><p>Bring your references, your character or just an idea.</p><button className="ya-button" onClick={() => setIsFormOpen(true)}>Start a project ↗</button></section>
     </main><Footer/>{item && <GalleryDialog key={item.title} item={item} close={() => setItem(null)}/>}</div>;

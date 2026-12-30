@@ -24,10 +24,16 @@ const About = () => {
   return <div className="ya-page ya-about"><MainNav/><ComissionForm/>
     <main>
       <section className="ya-wrap ya-feature-hero">
-        <div><p className="ya-kicker">The YumeArc studio</p><h1>Artists who care<br/>about <em>your character.</em></h1><p className="ya-lead">We're anime-loving artists who work with VTubers, streamers and storytellers to create custom characters and visuals. No AI-generated artwork. No pre-made templates.</p><div className="ya-actions"><a className="ya-button" href="#verified-artists">Meet &amp; verify our artists ↓</a><TrustPilotBadge/></div></div>
+        <div><p className="ya-kicker">The YumeArc studio</p><h1>Artists who care<br/>about <em>your character.</em></h1><p className="ya-lead">We're a team of artists who understand how personal a character can be. From the smallest details of your design to the world behind your lore, everything we create is handcrafted from scratch around your vision.</p><div className="ya-actions"><a className="ya-button" href="#verified-artists">Meet &amp; verify our artists ↓</a><TrustPilotBadge/></div></div>
         <figure className="ya-feature-art ya-feature-wide"><img src="/artwork/hearth-beyond-storm.webp" alt="A hand-drawn floating cottage surrounded by a magical storm"/><figcaption>A Hearth Beyond the Storm · Environment illustration</figcaption></figure>
       </section>
-      <section className="ya-wrap ya-section ya-about-story"><div><h2>It starts with <em>a story.</em></h2><p>Creators often have a whole character in mind: their personality, a backstory, a few visual references, or even an entire world. Turning those ideas into something an audience can recognize takes more than choosing a model from a catalog.</p><p>That's why we work with you from the concept onward. We listen, discuss the details, and build the visuals around your character rather than asking you to fit into a design we already made.</p><Link to="/#process" className="ya-text-link">Watch our artists at work ↗</Link></div><figure><img src="/artwork/stay-tuned-linework-poster.webp" loading="lazy" alt="Drawing software displaying the line art of the Stay Tuned arcade scene"/><figcaption>Original line art in progress</figcaption><img src="/artwork/stay-tuned-ch02.webp" loading="lazy" alt="The finished illustrated retro TV scene"/><figcaption>Finished stream artwork</figcaption></figure></section>
+      <section className="ya-wrap ya-section ya-about-story">
+        <div className="ya-story-intro"><h2>It starts with <em>a story.</em></h2><div><p>A backstory, a moodboard, a little detail you can't quite explain yet. Those ideas are where every commission begins.</p><p>We work with you from the first concept, sharing progress and refining the details as your ideas take shape.</p><Link to="/#process" className="ya-text-link">Watch our artists at work ↗</Link></div></div>
+        <div className="ya-story-comparison">
+          <figure><img src="/artwork/stay-tuned-line-art.webp" loading="lazy" alt="Original black-and-white line art of the Stay Tuned retro television prize showcase"/><figcaption>Original line art</figcaption></figure>
+          <figure><img src="/artwork/stay-tuned-ch02.webp" loading="lazy" alt="The finished illustrated retro TV scene"/><figcaption>Finished stream artwork</figcaption></figure>
+        </div>
+      </section>
       <section className="ya-wrap ya-section"><h2>What we care about.</h2><div className="ya-beliefs">
         {[
           ['Your lore comes first','Personality, backstory, expression and the little details that make your character recognizable.'],

@@ -26,7 +26,7 @@ export default function Home() {
           <p className="ya-kicker">Custom art for VTubers &amp; streamers</p>
           <h1>Custom VTuber<br className="ya-desktop-break"/> models.<br/><em>Your lore, your look.</em></h1>
           <p className="ya-lead">Live2D models and rigging, PNGTubers and stream artwork, built from scratch around your character and lore.</p>
-          <p className="ya-human"><span aria-hidden="true">✦</span> Drawn by real artists. No AI artwork or pre-made templates.</p>
+          <p className="ya-human"><span aria-hidden="true">✦</span> Handcrafted by artists, exclusively for your character.</p>
           <div className="ya-actions"><button className="ya-button" onClick={start}>Start a commission <span aria-hidden="true">↗</span></button><Link className="ya-outline" to="/portfolio">View portfolio</Link></div>
           <div className="ya-hero-trust"><TrustPilotBadge/><Link to="/about#verified-artists">Verify our artists ↗</Link></div>
         </div>
@@ -52,7 +52,7 @@ export default function Home() {
       </section>
       <ProcessShowcase/>
       <section className="ya-wrap ya-section ya-services-home">
-        <div><h2>Every part of<br/>your <em>next arc.</em></h2><p className="ya-lead">First debut, model redesign, or a whole new stream identity? Start with a single commission or build a connected set of assets.</p><Link className="ya-text-link" to="/service">All services ↗</Link></div>
+        <div><h2>Every part of<br/>your <em>next arc.</em></h2><p className="ya-lead">Preparing for a debut or refreshing your stream? Commission a single piece or create a matching set of assets.</p><Link className="ya-text-link" to="/service">All services ↗</Link></div>
         <div className="ya-service-rows">
           {[
             ['Character models','Live2D artwork & rigging, 3D models, PNGTubers and chibi characters.','/portfolio#characters','starlight-encore.webp'],
@@ -62,7 +62,7 @@ export default function Home() {
         </div>
       </section>
       <section className="ya-wrap ya-section ya-community">
-        <div><h2>Meet the people<br/>behind the art.</h2><p>Get to know our artists and see independent feedback from creators who have commissioned us. If you want to verify an account before sharing your references or paying, our official team list is always here.</p><div className="ya-review-link"><TrustPilotBadge/><p>See customer experiences on the independent review platform.</p></div><div className="ya-actions"><Link to="/about#verified-artists" className="ya-outline">Meet &amp; verify our artists ↗</Link><a className="ya-text-link" href="https://discord.gg/f8Y8yrVNdP" target="_blank" rel="noreferrer">Join our Discord ↗</a></div></div>
+        <div><h2>Meet the people<br/>behind the art.</h2><p>Meet our team, see what other creators have shared about working with us, and find us through our official channels.</p><div className="ya-review-link"><TrustPilotBadge/></div><div className="ya-actions"><Link to="/about#verified-artists" className="ya-outline">Meet &amp; verify our artists ↗</Link><a className="ya-text-link" href="https://discord.gg/f8Y8yrVNdP" target="_blank" rel="noreferrer">Join our Discord ↗</a></div></div>
         <div className="ya-commission-callout"><img src={art+'crimson-lily-familiar.webp'} loading="lazy" alt="" aria-hidden="true"/><div><h3>Have a character in mind?</h3><p>Bring your lore, a moodboard or just a rough idea. We'll talk through the design and quote together.</p><button className="ya-button" onClick={start}>Let's talk about it ↗</button></div></div>
       </section>
     </main><Footer/>

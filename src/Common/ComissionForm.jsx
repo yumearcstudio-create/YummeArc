@@ -58,8 +58,8 @@ export default function CommissionForm() {
     <div className="ya-form-inner">
       <button type="button" className="ya-close" aria-label="Close request form" disabled={loading} onClick={dismiss}>×</button>
       <p className="ya-kicker">Let's create something</p><h2 id="commission-title">Tell us about your project.</h2>
-      <p className="ya-form-intro">Share your ideas, references and budget. We'll discuss your concept and a custom quote before you commit.</p>
-      {sale.phase !== "ended" && <p className="ya-form-offer">{sale.phase === "upcoming" ? "New Year offer starts January 1." : "New Year offer: 35% off all services until January 15 (UTC)."} Reserve your slot during the offer with at least 20% upfront of your discounted quote.</p>}
+      <p className="ya-form-intro">Tell us what you're imagining. Requesting a quote is free and doesn't commit you to a payment.</p>
+      {sale.phase !== "ended" && <p className="ya-form-offer">{sale.phase === "upcoming" ? "New Year offer starts January 1." : "New Year offer: 35% off all services until January 15 (UTC)."} Reserve your slot during the offer with at least 20% of your discounted quote.</p>}
       <form onSubmit={handleSubmit} className="ya-form-grid">
         <label>Your name / creator name *<input required name="name" autoComplete="name" value={formData.name} onChange={change}/></label>
         <label>Email *<input required type="email" name="email" autoComplete="email" value={formData.email} onChange={change}/></label>

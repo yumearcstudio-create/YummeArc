@@ -1,4 +1,3 @@
-import rowanWolfhart from '../Assets/Images/portfolio/2d & 3D Models/rowan-wolfhart-2d-model.webp';
 import lunaraBloomstaff from '../Assets/Images/portfolio/2d & 3D Models/lunara-bloomstaff-3d-model.webp';
 import elowenPetalweave from '../Assets/Images/portfolio/2d & 3D Models/elowen-petalweave-2d-chibi-model.webp';
 import kairoPawsley from '../Assets/Images/portfolio/2d & 3D Models/kairo-pawsley-2d-model.webp';
@@ -26,7 +25,6 @@ export const models = [
   { title: "Aureon Halo", type: "2D model", src: angelModel },
   { title: "Solarius Sage", type: "2D model", src: heroAstro },
   { title: "Infernia", type: "Chibi model", src: 'https://res.cloudinary.com/dqflexfdy/image/upload/v1754745969/F1_zdxgvb.png' },
-  { title: "Woodland Wolf", type: "2D model", src: rowanWolfhart },
   { title: "Bloomstaff Wanderer", type: "3D model", src: lunaraBloomstaff },
   { title: "Aurelius Guard", type: "2D model", src: 'https://res.cloudinary.com/dqflexfdy/image/upload/v1754746124/F2_o3gcmr.png' },
   { title: "Shadowtail", type: "3D model", src: 'https://res.cloudinary.com/dqflexfdy/image/upload/v1754746058/F5_tokal0.png' },
@@ -42,7 +40,7 @@ export const identity = [
   { title: "Furry 13 piece emote set", type: "Emotes", src: furry13PieceEmoteSet },
   { title: "Lorekeeper Chibi PFP", type: "PFP", src: sakurielLorekeeperChibiPfp },
   { title: "Dragon Chibi Panels", type: "Panels", src: lumiDragonChibiPanels },
-  { title: "Gearlight 2D Chibi Panel Set", type: "Panels", src: 'https://res.cloudinary.com/dqflexfdy/image/upload/v1763280984/13_fffmyv.jpg' },
+  { title: "The Clockwork Chronicles", type: "Panels", src: art+'clockwork-chronicles.webp' },
   { title: "Inferno Fox Chibi Panels", type: "Panels", src: 'https://res.cloudinary.com/dqflexfdy/image/upload/v1763280985/14_ztxfd0.jpg' },
   { title: "Starry Catboy Twitch Panels", type: "Panels", src: 'https://res.cloudinary.com/dqflexfdy/image/upload/v1763280985/15_njyxj7.jpg' },
   { title: "ChibiFox Twitch Panels", type: "Panels", src: 'https://res.cloudinary.com/dqflexfdy/image/upload/v1754747083/1_be1m7v.jpg' },

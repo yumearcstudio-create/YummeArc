@@ -41,12 +41,19 @@ export default function Campaign() {
   }, []);
   useEffect(() => {
     if (!ready || isFormOpen || sale.phase === 'ended') return;
-    try {
-      if (sessionStorage.getItem(KEY)) return;
-      sessionStorage.setItem(KEY, '1');
-    } catch {}
-    setOpen(true);
-    setReady(false);
+    // Let visitors finish viewing an artwork or completing another dialog first.
+    const attempt = () => {
+      if (document.querySelector('dialog[open]:not(.ya-sale-dialog)')) return;
+      try {
+        if (sessionStorage.getItem(KEY)) { setReady(false); return; }
+        sessionStorage.setItem(KEY, '1');
+      } catch {}
+      setOpen(true);
+      setReady(false);
+    };
+    attempt();
+    const retry = setInterval(attempt, 400);
+    return () => clearInterval(retry);
   }, [ready, isFormOpen, sale.phase]);
   useEffect(() => {
     const node = dialog.current;

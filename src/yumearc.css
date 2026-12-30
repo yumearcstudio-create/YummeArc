@@ -439,3 +439,23 @@ body:has(dialog[open]){overflow:hidden}
  .ya-split-intro .ya-anchor-nav a{padding:8px 10px}
  .ya-examples-characters figcaption{font-size:.7rem}
 }
+
+/* Final artwork presentation: compare full sketches and finished illustrations. */
+.ya-about-story{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+.ya-story-intro{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+.ya-story-comparison{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ya-about-story figure img{display:block;width:100%;height:auto;aspect-ratio:2048/1445;object-fit:contain;background:var(--ya-panel)}
+.ya-about-story figure figcaption:last-child{margin-bottom:0}
+.ya-proof-option img{object-fit:contain;background:#191622}
+.ya-examples-worlds img{object-fit:contain}
+.ya-feature-wide img{object-fit:contain;height:auto;aspect-ratio:16/9}
+.ya-examples-identity a:nth-child(3) img{object-fit:contain}
+.ya-page-loading{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--ya-ink);color:var(--ya-muted);font-size:.9rem}
+.ya-loading-ring{width:34px;height:34px;border:2px solid var(--ya-line);border-top-color:var(--ya-gold);border-radius:50%;animation:ya-loading-spin .8s linear infinite}
+@keyframes ya-loading-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .ya-story-intro,.ya-story-comparison{grid-template-columns:1fr;gap:15px}
+  .ya-about-story{gap:20px}
+  .ya-about-story figure img{height:auto}
+}
+@media(prefers-reduced-motion:reduce){.ya-loading-ring{animation:none}}
