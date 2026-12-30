@@ -2,21 +2,23 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import MainNav from '../../Common/Navbar/MainNav';
 import Footer from '../../Common/Footer/Footer';
 import CommissionForm from '../../Common/ComissionForm';
+import { useLocation } from 'react-router-dom';
 import { ContextAPI } from '../../GlobalProvider/ContextAPI';
 import { models, identity, worlds } from '../../WebData/gallery';
 
 const groups = [
-  { id: 'characters', title: 'Character models', desc: 'Live2D, 3D, PNGTubers and chibi characters. Each with its own personality.', items: models, initial: 6 },
-  { id: 'identity', title: 'Stream identity assets', desc: 'Profile art, custom panels, emotes and badges that belong to your world.', items: identity, initial: 8 },
-  { id: 'worlds', title: 'Stream worlds & motion', desc: 'Custom screen sets, environments and animated scenes.', items: worlds, initial: 6 }
+  { id: 'characters', title: 'Character models', desc: 'Live2D, 3D, PNGTubers and chibi characters. Each with its own personality.', items: [...models.filter(item=>!item.src.startsWith('https://')), ...models.filter(item=>item.src.startsWith('https://'))], initial: 6 },
+  { id: 'identity', title: 'Stream identity assets', desc: 'Profile art, custom panels, emotes and badges that belong to your world.', items: identity, initial: 6 },
+  { id: 'worlds', title: 'Stream worlds & motion', desc: 'Custom screen sets, environments and animated scenes.', items: worlds, initial: 3 }
 ];
 const isVideo = src => /\.(mp4|webm|mov)(\?|$)/i.test(src);
 const media = item => [{title:item.label || item.title, src:item.src}, ...(item.extra || [])];
 
 function Artwork({item, open}) {
-  return <button className={`ya-gallery-card ${item.type === 'PFP' ? 'ya-gallery-pfp' : ''}`} onClick={() => open(item)}>
+  const [failed,setFailed]=useState(false);
+  return <button className={`ya-gallery-card ${item.type === 'PFP' ? 'ya-gallery-pfp' : ''}`} onClick={() => open(item)} disabled={failed}>
     <div className="ya-gallery-art">
-      {isVideo(item.src) ? <><video src={item.src} muted playsInline preload="metadata" aria-hidden="true"/><span className="ya-play" aria-hidden="true">▶</span></> : <img src={item.src} alt={item.title} loading="lazy"/>}
+      {failed ? <p className="ya-gallery-unavailable">Artwork preview temporarily unavailable.</p> : isVideo(item.src) ? <><video src={item.src} muted playsInline preload="metadata" aria-hidden="true" onError={()=>setFailed(true)}/><span className="ya-play" aria-hidden="true">▶</span></> : <img src={item.src} alt={item.title} loading="lazy" onError={()=>setFailed(true)}/>}
       {item.extra && <span className="ya-gallery-count">{item.extra.length+1} views</span>}
     </div>
     <div className="ya-gallery-label"><div><h3>{item.title}</h3><p>{item.type}</p></div><span aria-hidden="true">↗</span></div>
@@ -49,9 +51,10 @@ function GalleryDialog({item, close}) {
 export default function Portfolio(){
   const [item,setItem] = useState(null);
   const {setIsFormOpen} = useContext(ContextAPI);
-  useEffect(() => { if (window.location.hash) requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView()); else window.scrollTo(0,0); }, []);
+  const {hash}=useLocation();
+  useEffect(() => { document.title="Portfolio | Custom VTuber Artwork | YumeArc"; const frame=requestAnimationFrame(()=>hash?document.getElementById(hash.slice(1))?.scrollIntoView():window.scrollTo(0,0));return ()=>cancelAnimationFrame(frame); }, [hash]);
   return <div className="ya-page"><MainNav/><CommissionForm/>
-    <main className="ya-wrap"><section className="ya-inner-hero"><p className="ya-kicker">The YumeArc portfolio</p><h1>Every world has<br/>its own <em>story.</em></h1><p className="ya-lead">Browse our custom artwork, models and stream visuals. Original work created by our artists, never AI-generated.</p><nav className="ya-anchor-nav" aria-label="Portfolio sections">{groups.map(g => <a key={g.id} href={'#'+g.id}>{g.title} ↓</a>)}</nav></section>
+    <main className="ya-wrap"><section className="ya-inner-hero ya-split-intro"><h1>Every world has<br/>its own <em>story.</em></h1><div><p className="ya-lead">Explore custom characters, stream identities and illustrated worlds. Created by real artists, from scratch.</p><nav className="ya-anchor-nav" aria-label="Portfolio sections">{groups.map(g => <a key={g.id} href={'#'+g.id}>{g.title} ↓</a>)}</nav></div></section>
     {groups.map(group => <GallerySection key={group.id} group={group} open={setItem}/>)}
     <section className="ya-section ya-portfolio-cta"><h2>Ready for your own arc?</h2><p>Bring your references, your character or just an idea.</p><button className="ya-button" onClick={() => setIsFormOpen(true)}>Start a project ↗</button></section>
     </main><Footer/>{item && <GalleryDialog key={item.title} item={item} close={() => setItem(null)}/>}</div>;

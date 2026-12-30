@@ -21,8 +21,8 @@ export function SaleBanner() {
 }
 export function SaleDetails({ sale }) {
   return <><p className="ya-sale-dates">January 1–15, 2027 · UTC</p>
-    <p>Available on every custom service. To reserve your slot at the sale price, confirm your quote and pay at least 20% of the discounted total before the offer ends.</p>
-    <p className="ya-fine">The sale runs from January 1, 00:00 UTC to January 16, 00:00 UTC. The rest of your payment schedule is agreed with the studio.</p></>;
+    <p>Reserve at the sale price with at least 20% of your discounted quote before the offer ends.</p>
+    <p className="ya-fine">Ends January 16 at 00:00 UTC. We agree on the remaining payment schedule together.</p></>;
 }
 export default function Campaign() {
   const sale = useSale();
@@ -57,17 +57,17 @@ export default function Campaign() {
   if (sale.phase === 'ended') return null;
   return <dialog ref={dialog} className="ya-dialog ya-sale-dialog" aria-labelledby="sale-title" onCancel={dismiss} onClose={dismiss} onClick={e => { if (e.target === dialog.current) dismiss(); }}>
     <div className="ya-sale-layout">
-      <div className="ya-sale-art"><img src="/artwork/starlight-encore.webp" alt="Starlight Encore, a custom star-themed VTuber character" /></div>
+      <div className="ya-sale-art"><img src="/artwork/crescent-mischief.webp" alt="Crescent Mischief, a custom profile illustration" /></div>
       <div className="ya-sale-body">
         <button className="ya-close" aria-label="Close sale" onClick={dismiss}>×</button>
-        <p className="ya-kicker">New Year 2027</p><h2 id="sale-title">Your next arc starts here.</h2>
+        <p className="ya-kicker">New Year 2027</p><h2 id="sale-title">New year, new arc.</h2>
         <p className="ya-sale-offer">35% <span>OFF</span></p>
-        <p className="ya-sale-subtitle">{sale.phase === 'upcoming' ? 'All services. The offer starts in:' : 'All custom services. Offer ends in:'}</p>
+        <p className="ya-sale-subtitle">{sale.phase === 'upcoming' ? 'All custom services. Starts in:' : 'All custom services. Ends in:'}</p>
         <div className="ya-countdown" aria-label={`${sale.days} days, ${sale.hours} hours, ${sale.minutes} minutes remaining`}>
           {[['Days', sale.days], ['Hours', sale.hours], ['Min', sale.minutes], ['Sec', sale.seconds]].map(([label, value]) => <div key={label}><strong>{format(value)}</strong><small>{label}</small></div>)}
         </div>
         <SaleDetails sale={sale}/>
-        <button className="ya-button" onClick={() => { dismiss(); setIsFormOpen(true); }}>{sale.phase === 'upcoming' ? 'Plan your commission' : 'Start your commission'}</button>
+        <button className="ya-button" onClick={() => { dismiss(); setIsFormOpen(true); }}>{sale.phase === 'upcoming' ? 'Plan your commission' : 'Request a sale quote'}</button>
         <button className="ya-text-button" onClick={dismiss}>Keep exploring</button>
       </div>
     </div>

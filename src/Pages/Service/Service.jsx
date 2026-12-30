@@ -1,79 +1,33 @@
-import React, { Suspense, useEffect } from 'react';
+import React,{useContext,useEffect} from 'react';
+import {Link} from 'react-router-dom';
 import MainNav from '../../Common/Navbar/MainNav';
 import Footer from '../../Common/Footer/Footer';
 import CommissionForm from '../../Common/ComissionForm';
+import {ContextAPI} from '../../GlobalProvider/ContextAPI';
+import {models,identity,worlds} from '../../WebData/gallery';
 
-// ✅ Lazy load sections
-const Hero = React.lazy(() => import('./sections/Hero'));
-const Custom = React.lazy(() => import('./sections/Custom'));
-const Custom3D = React.lazy(() => import('./sections/Custom3D'));
-const Chibbi = React.lazy(() => import('./sections/Chibbi'));
-const Sec5_vtuber = React.lazy(() => import('./sections/Sec5_vtuber'));
-const Sec6_lorebased = React.lazy(() => import('./sections/Sec6_lorebased'));
-const Sec7_art2d = React.lazy(() => import('./sections/Sec7_art2d'));
-const Sec8_pfp = React.lazy(() => import('./sections/Sec8_pfp'));
-const Sec9_emote = React.lazy(() => import('./sections/Sec9_emote'));
-const Sec10_overlay = React.lazy(() => import('./sections/Sec10_overlay'));
-const Sec11_intro = React.lazy(() => import('./sections/Sec11_intro'));
-const FAQs = React.lazy(() => import('./sections/FAQs'));
-const CTA = React.lazy(() => import('./sections/CTA'));
-
-const Service = () => {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  return (
-    <div className="ya-legacy w-full font-inter overflow-x-hidden">
-      <MainNav />
-      <CommissionForm />
-
-      {/* ✅ Suspense wrapper for lazy loaded sections */}
-      <Suspense fallback={null}>
-        <Hero />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Custom />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Custom3D />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Chibbi />
-      </Suspense>
-      <div className='hidden'>
-        <Suspense fallback={null}>
-          <Sec5_vtuber />
-        </Suspense>
-      </div>
-      {/* <Sec6_lorebased /> */}
-      <Suspense fallback={null}>
-        <Sec7_art2d />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Sec8_pfp />
-      </Suspense>
-      <Suspense fallback={null}>
-        <Sec9_emote />
-      </Suspense>
-      <div className='hidden'>
-        <Suspense fallback={null}>
-          <Sec10_overlay />
-        </Suspense>
-      </div>
-      <Suspense fallback={null}>
-        <Sec11_intro />
-      </Suspense>
-      <Suspense fallback={null}>
-        <FAQs />
-      </Suspense>
-      <Suspense fallback={null}>
-        <CTA />
-      </Suspense>
-
-      <Footer />
-    </div>
-  );
-};
-
-export default Service;
+const services=[
+  {id:'custom-live2d',title:'Character models',description:'Your character is the heart of your stream. From a first concept to a redesign, we create the visual identity around your lore, references and personality.',examples:[models[0],models[1],models[2]],items:[['Live2D models & rigging','Custom art, expressions and rigging options agreed for your project.'],['Custom 3D models','Stylized models matched to your character, outfit and stream presence.'],['PNGTubers & chibi characters','An expressive on-screen identity, with artwork and states tailored to your needs.']],category:'characters'},
+  {id:'stream-identity',title:'Stream identity assets',description:'The little things your community recognizes: an expression they spam in chat, a signature profile picture, or panels that feel like your character.',examples:[identity[0],identity[1],identity[5]],items:[['Profile pictures & illustrations','Distinctive portraits and chibi artwork for social profiles and content.'],['Emotes & badges','Custom reactions, community moments and recognizable character details.'],['Panels & banners','Custom channel artwork that connects your visual identity across platforms.']],category:'identity'},
+  {id:'worlds-motion',title:'Stream worlds & motion',description:'Give your viewers a world to step into. From cinematic fantasy environments to playful retro broadcasts, each scene is designed around your theme.',examples:[worlds[0],worlds[1],worlds[2]],items:[['Starting, BRB & ending screens','Custom stream scenes with a connected visual concept.'],['Overlays & backgrounds','Layouts and environments designed for your channel.'],['Intros & motion','Discuss custom animation, motion assets and lore-inspired scenes.']],category:'worlds'}
+];
+const faqs=[
+  ['Do I need a full reference sheet?','No. Share your lore, rough ideas, moodboards or references. We can help clarify the design direction.'],
+  ['Can I commission one small asset?','Yes. We work on single assets and custom bundles, depending on what your stream needs.'],
+  ['Can I request rigging only?','Yes. Tell us about your existing model and the rigging you need so we can confirm the scope.'],
+  ['How much will my project cost?','Each project is quoted individually based on detail, scope, complexity and any animation or rigging. We discuss payment options before you commit.'],
+  ['What about commercial usage?','Tell us how you want to use the artwork, including streaming, monetized content and merchandise. We confirm the usage rights in your quote.'],
+  ['Is the artwork AI-generated or template-based?','No. Our artists create original artwork from scratch, based on your project and references.']
+];
+export default function Service(){
+  const {setIsFormOpen}=useContext(ContextAPI);
+  useEffect(()=>{document.title='Services | Custom VTuber Models, Rigging & Stream Art | YumeArc';window.scrollTo(0,0);},[]);
+  return <div className="ya-page ya-services"><MainNav/><CommissionForm/>
+    <main className="ya-wrap">
+      <section className="ya-inner-hero ya-service-intro ya-split-intro"><h1>Build a world<br/>that feels <em>like you.</em></h1><div><p className="ya-lead">From custom VTuber models and rigging to emotes and fully illustrated stream worlds, choose what your next chapter needs.</p><div className="ya-actions"><button className="ya-button" onClick={()=>setIsFormOpen(true)}>Discuss your idea ↗</button><Link className="ya-outline" to="/portfolio">See our work</Link></div><nav className="ya-anchor-nav" aria-label="Service categories">{services.map(s=><a href={'#'+s.id} key={s.id}>{s.title} ↓</a>)}</nav></div></section>
+      {services.map(s=><section id={s.id} className="ya-section ya-service-category" key={s.id}><div className="ya-service-copy"><h2>{s.title}</h2><p>{s.description}</p><dl>{s.items.map(([t,d])=><div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl><div className="ya-actions"><button className="ya-button" onClick={()=>setIsFormOpen(true)}>Request a quote ↗</button><Link to={'/portfolio#'+s.category} className="ya-text-link">View examples ↗</Link></div></div><div className={'ya-service-examples ya-examples-'+s.category}>{s.examples.map(a=><Link key={a.title} to={'/portfolio#'+s.category}><figure><img src={a.src} alt={a.title} loading="lazy"/><figcaption>{a.title}</figcaption></figure></Link>)}</div></section>)}
+      <section className="ya-section ya-faq"><h2>Frequently asked questions.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+      <section className="ya-section ya-portfolio-cta"><h2>Not sure where to start?</h2><p>Tell us what you want your audience to feel when they meet your character.</p><button className="ya-button" onClick={()=>setIsFormOpen(true)}>Start a project ↗</button></section>
+    </main><Footer/>
+  </div>;
+}
