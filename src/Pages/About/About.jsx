@@ -1,65 +1,46 @@
-import React, { useEffect, lazy, Suspense } from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import MainNav from '../../Common/Navbar/MainNav';
 import Footer from '../../Common/Footer/Footer';
-
-
-// Lazy load components
-const HeroSection = lazy(() => import('./sections/HeroSection'));
-const Story = lazy(() => import('./sections/Story'));
-const MeetArtist = lazy(() => import('./sections/MeetArtist'));
-const Mission = lazy(() => import('./sections/Mission'));
-const CreativeProcess = lazy(() => import('./sections/CreativeProcess'));
-const CreativeBoundaries = lazy(() => import('./sections/CreativeBoundaries'));
-const CTAsection = lazy(() => import('./sections/CTAsection'));
-const ComissionForm = lazy(() => import('../../Common/ComissionForm.jsx'));
+import ComissionForm from '../../Common/ComissionForm.jsx';
+import HeroSection from './sections/HeroSection';
+import Story from './sections/Story';
+import MeetArtist from './sections/MeetArtist';
+import Mission from './sections/Mission';
+import CreativeProcess from './sections/CreativeProcess';
+import CreativeBoundaries from './sections/CreativeBoundaries';
+import CTAsection from './sections/CTAsection';
 
 const About = () => {
+  const { hash } = useLocation();
+
   useEffect(() => {
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const id = window.location.hash.replace('#', '');
-      let attempts = 0;
-      const tryScroll = () => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (attempts < 20) {
-          attempts++;
-          setTimeout(tryScroll, 150);
+    const frame = requestAnimationFrame(() => {
+      if (hash) {
+        const target = document.getElementById(hash.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          return;
         }
-      };
-      tryScroll();
-    }
-  }, []);
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
 
   return (
     <div className="ya-legacy w-full font-inter overflow-x-hidden">
       <MainNav />
-      <Suspense fallback={null}>
-        <ComissionForm />
-      </Suspense>
-      <Suspense fallback={null}>
+      <ComissionForm />
+      <main>
         <HeroSection />
-      </Suspense>
-      <Suspense fallback={null}>
         <Story />
-      </Suspense>
-      <Suspense fallback={null}>
         <MeetArtist />
-      </Suspense>
-      <Suspense fallback={null}>
         <Mission />
-      </Suspense>
-      <Suspense fallback={null}>
         <CreativeProcess />
-      </Suspense>
-      <Suspense fallback={null}>
         <CreativeBoundaries />
-      </Suspense>
-      <Suspense fallback={null}>
         <CTAsection />
-      </Suspense>
+      </main>
       <Footer />
     </div>
   );
