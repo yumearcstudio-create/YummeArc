@@ -72,6 +72,7 @@ export default function CommissionForm() {
         <label className="ya-check"><input type="checkbox" name="commercialRights" checked={formData.commercialRights} onChange={change}/> Commercial use (tell us your plans)</label>
         <label className="ya-full-field">Your idea and references *<textarea required name="idea" rows="4" value={formData.idea} onChange={change} placeholder="Describe your vision, style, assets and any reference links."/></label>
         <label className="ya-full-field">Character lore (optional)<textarea name="lore" rows="3" value={formData.lore} onChange={change} placeholder="Personality, backstory, theme, or anything important to you."/></label>
+        <p className="ya-form-intro ya-full-field" style={{marginBottom:0}}>We use the information you share to respond to your request. <a className="ya-text-link" href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a></p>
         <button className="ya-button ya-full-field" disabled={loading} type="submit">{loading ? "Sending…" : "Send commission request ↗"}</button>
         {status.message && <p className={"ya-full-field ya-status "+status.type} role="status">{status.message}</p>}
       </form>

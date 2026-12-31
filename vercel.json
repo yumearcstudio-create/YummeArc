@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/about", "destination": "/index.html" },
     { "source": "/portfolio", "destination": "/index.html" },
     { "source": "/service", "destination": "/index.html" },
