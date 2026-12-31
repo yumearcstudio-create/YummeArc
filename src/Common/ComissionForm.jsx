@@ -1,61 +1,32 @@
-import React, { useContext, useState } from "react";
-import { IoClose } from "react-icons/io5";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import emailjs from "emailjs-com";
 import { ContextAPI } from "../GlobalProvider/ContextAPI";
+import { useSale } from "../components/Campaign";
 
-const CommissionForm = () => {
-  
+const initial = { name:"", email:"", contactMethod:"email", handle:"", commissionType:"", budget:"", currency:"USD", rigging:false, commercialRights:false, idea:"", lore:"" };
+export default function CommissionForm() {
   const { isFormOpen, setIsFormOpen } = useContext(ContextAPI);
-  const [status, setStatus] = useState({ type: "", message: "" });
-  const [loading, setLoading] = useState(false);
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    contactMethod: "",
-    handle: "",
-    commissionType: "",
-    budget: "",
-    rigging: false,
-    commercialRights: false,
-    idea: "",
-    lore: "",
-  });
-
-  if (!isFormOpen) return null;
-
-  const handleChange = (e) => {
-    const { name, value, type, checked, files } = e.target;
-    if (type === "checkbox") {
-      setFormData((prev) => ({ ...prev, [name]: checked }));
-    } else if (type === "file") {
-      setFormData((prev) => ({ ...prev, files }));
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
-    }
+  const [status,setStatus] = useState({type:"",message:""});
+  const [loading,setLoading] = useState(false);
+  const [formData,setFormData] = useState(initial);
+  const dialog = useRef(null);
+  const sale = useSale();
+  const dismiss = () => { if (!loading) setIsFormOpen(false); };
+  useEffect(() => {
+    const node=dialog.current;
+    if (isFormOpen && node && !node.open) node.showModal();
+    else if (!isFormOpen && node?.open) node.close();
+  }, [isFormOpen]);
+  const change = e => {
+    const {name,value,type,checked} = e.target;
+    setFormData(prev => ({...prev,[name]:type === "checkbox" ? checked : value}));
   };
-
-  const handleSubmit = (e) => {
+  const handleSubmit = e => {
     e.preventDefault();
-
-    // Required fields validation
-    if (
-      !formData.name ||
-      !formData.email ||
-      !formData.contactMethod ||
-      !formData.handle ||
-      !formData.commissionType ||
-      !formData.budget ||
-      !formData.idea
-    ) {
-      setStatus({ type: "error", message: "⚠️ Please fill in all required fields." });
-      return;
+    if (!formData.name.trim() || !formData.email.trim() || !formData.commissionType.trim() || !formData.idea.trim() || (formData.contactMethod !== "email" && !formData.handle.trim())) {
+      setStatus({type:"error",message:"Please fill in the required fields."}); return;
     }
-
-    setLoading(true);
-    setStatus({ type: "", message: "" });
-
-    // EmailJS send
+    setLoading(true); setStatus({type:"",message:""});
     emailjs
       .send(
         "service_3yd0c6q",
@@ -65,9 +36,9 @@ const CommissionForm = () => {
           name: formData.name,
           email: formData.email,
           contactMethod: formData.contactMethod,
-          handle: formData.handle,
+          handle: formData.handle || formData.email,
           commissionType: formData.commissionType,
-          budget: formData.budget,
+          budget: formData.budget.trim() ? formData.currency + " " + formData.budget.trim() : "Not sure yet",
           rigging: formData.rigging ? "Yes" : "No",
           commercialRights: formData.commercialRights ? "Yes" : "No",
           idea: formData.idea,
@@ -75,230 +46,35 @@ const CommissionForm = () => {
         },
         "UsYzOaerYQuNo-a92"
       )
+
       .then(() => {
-        setStatus({ type: "success", message: "✅ Form submitted successfully!" });
-        setFormData({
-          name: "",
-          email: "",
-          contactMethod: "",
-          handle: "",
-          commissionType: "",
-          budget: "",
-          rigging: false,
-          commercialRights: false,
-          idea: "",
-          lore: "",
-        });
-        setTimeout(() => setIsFormOpen(false), 2000); // close form after success
+        setStatus({type:"success",message:"Your request has been sent! We’ll be in touch using your preferred contact method."});
+        setFormData(initial);
       })
-      .catch((err) => {
-        console.error("Failed to send email:", err);
-        setStatus({ type: "error", message: "❌ Failed to send. Please try again." });
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      .catch(() => setStatus({type:"error",message:"Your request could not be sent. Please try again or email studio@yumearc.com."}))
+      .finally(() => setLoading(false));
   };
-
-  return (
-    <div className="w-full sm:py-10 min-h-screen fixed bg-primaryDark bg-opacity-70 backdrop-blur-sm flex justify-center items-center z-50">
-      <div className="bg-secondaryDark text-headingDark p-6 rounded-lg w-[90%] max-w-3xl relative overflow-y-auto max-h-[90vh] custom-scrollbar">
-        {/* Close Button */}
-        <button
-          className="absolute top-4 right-4 text-2xl hover:text-red-500"
-          onClick={() => setIsFormOpen(false)}
-        >
-          <IoClose />
-        </button>
-
-        <h2 className="text-2xl font-bold mb-6 text-center">
-          COMMISSION REQUEST FORM
-        </h2>
-
-        <form
-          onSubmit={handleSubmit}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4"
-        >
-          <input
-            type="text"
-            name="name"
-            placeholder="Name"
-            className="p-2 rounded bg-transparent border border-gray-500"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            className="p-2 rounded bg-transparent border border-gray-500"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-
-          <select
-            name="contactMethod"
-            className="p-2 rounded bg-transparent border border-gray-500"
-            value={formData.contactMethod}
-            onChange={handleChange}
-            required
-          >
-            <option className="text-black" value="">
-              Preferred contact method
-            </option>
-            <option className="text-black" value="email">
-              Email
-            </option>
-            <option className="text-black" value="twitter">
-              Twitter
-            </option>
-            <option className="text-black" value="discord">
-              Discord
-            </option>
-          </select>
-
-          <input
-            type="text"
-            name="handle"
-            placeholder="Handle (link)"
-            className="p-2 rounded bg-transparent border border-gray-500"
-            value={formData.handle}
-            onChange={handleChange}
-            required
-          />
-
-          <input
-            type="text"
-            name="commissionType"
-            placeholder="Commission type (e.g., vtuber, art...)"
-            className="p-2 rounded bg-transparent border border-gray-500"
-            value={formData.commissionType}
-            onChange={handleChange}
-            required
-          />
-
-          <input
-            type="number"
-            name="budget"
-            placeholder="Budget"
-            className="p-2 rounded bg-transparent border border-gray-500"
-            value={formData.budget}
-            onChange={handleChange}
-            required
-          />
-
-          {/* Checkboxes */}
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              name="rigging"
-              checked={formData.rigging}
-              onChange={handleChange}
-              className="accent-purple-500"
-            />
-            Include rigging (if model)
-          </label>
-
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              name="commercialRights"
-              checked={formData.commercialRights}
-              onChange={handleChange}
-              className="accent-purple-500"
-            />
-            Commercial rights
-          </label>
-
-          {/* Full width fields */}
-          <textarea
-            name="idea"
-            placeholder="Describe your idea"
-            className=" md:col-span-2 p-2 rounded bg-transparent border border-gray-500 min-h-[100px]"
-            value={formData.idea}
-            onChange={handleChange}
-            required
-          ></textarea>
-
-          <textarea
-            name="lore"
-            placeholder="Lore / Story (optional)"
-            className="md:col-span-2 p-2 rounded bg-transparent border border-gray-500 min-h-[80px]"
-            value={formData.lore}
-            onChange={handleChange}
-          ></textarea>
-
-          <p className="md:col-span-2 text-lg text-gray-300">
-            An upfront payment is required to begin the work. We’ll respond within 24–48 hours
-          </p>
-
-          {/* Status message */}
-          {status.message && (
-            <p
-              className={`md:col-span-2 text-center font-medium ${
-                status.type === "success" ? "text-green-400" : "text-red-400"
-              }`}
-            >
-              {status.message}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className={`md:col-span-2 flex items-center justify-center gap-2 bg-buttonPrimary hover:bg-slate-700 text-white font-semibold py-2 px-4 rounded ${
-              loading ? "opacity-70 cursor-not-allowed" : ""
-            }`}
-          >
-            {loading ? (
-              <>
-                <span className="loader border-2 border-white border-t-transparent rounded-full w-5 h-5 animate-spin"></span>
-                Sending...
-              </>
-            ) : (
-              "REQUEST MY CUSTOM PROJECT"
-            )}
-          </button>
-        </form>
-      </div>
-      {/* Custom styles */}
-      <style jsx>{`
-        /* Loader styles */
-        .loader {
-          border: 2px solid white;
-          border-top: 2px solid transparent;
-          border-radius: 50%;
-          width: 18px;
-          height: 18px;
-          animation: spin 0.6s linear infinite;
-        }
-
-        @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-
-        /* Scrollbar styles */
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #6b7280; /* Tailwind gray-500 */
-          border-radius: 8px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #9ca3af; /* Tailwind gray-400 */
-        }
-      `}</style>
+  return <dialog className="ya-dialog ya-form-dialog" ref={dialog} aria-labelledby="commission-title" onCancel={e => { e.preventDefault(); dismiss(); }} onClick={e => { if (e.target === dialog.current) dismiss(); }}>
+    <div className="ya-form-inner">
+      <button type="button" className="ya-close" aria-label="Close request form" disabled={loading} onClick={dismiss}>×</button>
+      <p className="ya-kicker">Let's create something</p><h2 id="commission-title">Tell us about your project.</h2>
+      <p className="ya-form-intro">Tell us what you're imagining. Requesting a quote is free and doesn't commit you to a payment.</p>
+      {sale.phase !== "ended" && <p className="ya-form-offer">{sale.phase === "upcoming" ? "New Year offer starts January 1." : "New Year offer: 35% off all services until January 15 (UTC)."} Reserve your slot during the offer with at least 20% of your discounted quote.</p>}
+      <form onSubmit={handleSubmit} className="ya-form-grid">
+        <label>Your name / creator name *<input required name="name" autoComplete="name" value={formData.name} onChange={change}/></label>
+        <label>Email *<input required type="email" name="email" autoComplete="email" value={formData.email} onChange={change}/></label>
+        <label>Preferred contact method<select name="contactMethod" value={formData.contactMethod} onChange={change}><option value="email">Email</option><option value="discord">Discord</option><option value="twitter">X / Twitter</option></select></label>
+        {formData.contactMethod !== "email" && <label>Contact handle or link *<input required name="handle" value={formData.handle} onChange={change}/></label>}
+        <label className="ya-full-field">What would you like to commission? *<input required name="commissionType" value={formData.commissionType} onChange={change} placeholder="E.g. Live2D model, emotes, stream screens"/></label>
+        <label>Budget (optional)<input name="budget" value={formData.budget} onChange={change} placeholder="E.g. 500–800 or not sure yet"/></label>
+        <label>Currency<select name="currency" value={formData.currency} onChange={change}>{["USD","EUR","GBP","CAD","AUD","Other"].map(c=><option key={c}>{c}</option>)}</select></label>
+        <label className="ya-check"><input type="checkbox" name="rigging" checked={formData.rigging} onChange={change}/> Include rigging</label>
+        <label className="ya-check"><input type="checkbox" name="commercialRights" checked={formData.commercialRights} onChange={change}/> Commercial use (tell us your plans)</label>
+        <label className="ya-full-field">Your idea and references *<textarea required name="idea" rows="4" value={formData.idea} onChange={change} placeholder="Describe your vision, style, assets and any reference links."/></label>
+        <label className="ya-full-field">Character lore (optional)<textarea name="lore" rows="3" value={formData.lore} onChange={change} placeholder="Personality, backstory, theme, or anything important to you."/></label>
+        <button className="ya-button ya-full-field" disabled={loading} type="submit">{loading ? "Sending…" : "Send commission request ↗"}</button>
+        {status.message && <p className={"ya-full-field ya-status "+status.type} role="status">{status.message}</p>}
+      </form>
     </div>
-  );
-
-
-};
-
-export default CommissionForm;
+  </dialog>;
+}

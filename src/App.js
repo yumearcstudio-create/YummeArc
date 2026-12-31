@@ -2,6 +2,8 @@ import React, { lazy } from "react";
 import GlobalProvider from "./GlobalProvider/GlobalProvider";
 import { Routes, Route } from 'react-router-dom';
 import PageTransition from "./components/PageTransition";
+import Campaign from "./components/Campaign";
+import "./yumearc.css";
 
 // Route-level code splitting. This gives the transition loader a real chunk to
 // wait for, instead of navigating synchronously from an already-loaded bundle.
@@ -24,6 +26,7 @@ function App() {
           <Route path="/about" element={<About/>}/>
           <Route path="/com" element={<CommissionForm/>}/>
         </Routes>
+        <Campaign />
       </PageTransition>
     </GlobalProvider>
   );

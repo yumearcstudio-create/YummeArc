@@ -33,7 +33,7 @@ const Costs = () => {
 
                 <ul className='text-xl space-y-3 flex-1 '>
                     <li className='flex gap-x-3 items-center'> <BsCash size="1.4em" /> Clear quote before starting</li>
-                    <li className='flex gap-x-3 items-center'> <RiLoopLeftLine size="1.4em" /> Usually 50% upfront and 50% before final delivery</li>
+                    <li className='flex gap-x-3 items-center'> <RiLoopLeftLine size="1.4em" /> Flexible payment plans discussed before booking</li>
                     <li className='flex gap-x-3 items-center'> <CiCreditCard1 size="1.4em" /> Revision rounds included during the agreed stages</li>
                     <li className='flex gap-x-3 items-center'> <FaHandshakeSimple size="1.4em" /> Payment options discussed before the project begins</li>
 

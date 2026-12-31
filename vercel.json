@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/portfolio", "destination": "/index.html" },
+    { "source": "/service", "destination": "/index.html" },
+    { "source": "/commission", "destination": "/index.html" },
+    { "source": "/com", "destination": "/index.html" }
+  ]
+}

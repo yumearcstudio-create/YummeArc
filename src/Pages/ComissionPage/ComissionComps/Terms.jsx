@@ -13,7 +13,7 @@ const Terms = () => {
         setIsActive(onMouse)
     }
     const process = [
-        { heaiding: 'Usage rights', para: 'Personal use is included by default. If you plan to use the art for merch, ads, paid content, or larger commercial use, let us know before we start so we can confirm the rights clearly.' },
+        { heaiding: 'Usage rights', para: 'Tell us how you plan to use the artwork, including monetized streaming, content creation, merchandise or ads, so we can confirm your usage rights as part of the quote before work starts.' },
 
         { heaiding: 'Revisions', para: 'Revision rounds are included during the agreed stages. Big changes after sketch approval, final rendering, or rigging may affect the timeline or cost, but we will always tell you first.' },
 
@@ -25,7 +25,7 @@ const Terms = () => {
 
         { heaiding: 'Rigging options', para: 'We can help with Live2D and 3D rigging depending on the project. If you need rigging included, mention it when you send your request.' },
 
-        { heaiding: 'Payment terms', para: 'Most projects are split into 50% upfront and 50% before final delivery. Available payment methods can be confirmed before starting.' },
+        { heaiding: 'Payment terms', para: 'Payment schedules are agreed before we start. Flexible installments may be available. During the January 1–15, 2027 New Year offer, book your slot with at least 20% of the discounted quote upfront before the offer ends (UTC).' },
 
     ]
     return (
