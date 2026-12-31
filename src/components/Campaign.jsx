@@ -43,7 +43,7 @@ export default function Campaign() {
     if (!ready || isFormOpen || sale.phase === 'ended') return;
     // Let visitors finish viewing an artwork or completing another dialog first.
     const attempt = () => {
-      if (document.querySelector('dialog[open]:not(.ya-sale-dialog)')) return;
+      if (document.body.dataset.yaChatActive || document.querySelector('dialog[open]:not(.ya-sale-dialog)')) return;
       try {
         if (sessionStorage.getItem(KEY)) { setReady(false); return; }
         sessionStorage.setItem(KEY, '1');

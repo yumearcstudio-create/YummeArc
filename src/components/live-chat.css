@@ -1,0 +1,65 @@
+.ya-chat-float {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.ya-chat-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid #edca8e;
+  border-radius: 999px;
+  background: var(--ya-gold, #e0bd79);
+  color: #21182e;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 720;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #100d1d70;
+  transition: background .18s, box-shadow .18s;
+}
+.ya-chat-button svg { width: 21px; height: 21px; flex: none; }
+.ya-chat-button:hover { background: #f3d59e; }
+.ya-chat-button:focus-visible { outline: 2px solid var(--ya-lavender, #cfbaf4); outline-offset: 4px; }
+.ya-chat-button:disabled { cursor: wait; }
+.ya-chat-pulse { animation: ya-chat-pulse 1.25s ease-out 3; }
+@keyframes ya-chat-pulse {
+  0%, 100% { box-shadow: 0 4px 18px #100d1d70, 0 0 0 0 #cfbaf400; }
+  25% { box-shadow: 0 4px 18px #100d1d70, 0 0 0 1px #cfbaf470; }
+  85% { box-shadow: 0 4px 18px #100d1d70, 0 0 0 9px #cfbaf400; }
+}
+.ya-chat-fallback {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  max-width: min(310px, calc(100vw - 32px));
+  padding: 19px 38px 19px 18px;
+  border: 1px solid var(--ya-line, #494052);
+  border-radius: 9px;
+  background: var(--ya-panel, #242032);
+  color: var(--ya-paper, #f7f2fb);
+  font-size: .9rem;
+  box-shadow: 0 4px 18px #100d1d70;
+}
+.ya-chat-fallback a { color: var(--ya-lavender, #cfbaf4); text-decoration: underline; text-underline-offset: 3px; }
+.ya-chat-close { position: absolute; right: 9px; top: 9px; padding: 5px; color: inherit; cursor: pointer; }
+body:has(dialog[open]) .ya-chat-float { display: none; }
+@media (max-width: 700px) {
+  .ya-chat-float { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+  .ya-chat-button { padding: 10px 15px; min-height: 46px; font-size: .87rem; }
+  .ya-chat-button svg { width: 19px; height: 19px; }
+  .ya-footer-bottom { padding-bottom: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ya-chat-pulse { animation: none; }
+  .ya-chat-button { transition: none; }
+}

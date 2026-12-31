@@ -3,6 +3,7 @@ import GlobalProvider from "./GlobalProvider/GlobalProvider";
 import { Routes, Route } from 'react-router-dom';
 import PageTransition from "./components/PageTransition";
 import Campaign from "./components/Campaign";
+import LiveChat from "./components/LiveChat";
 import "./yumearc.css";
 
 // Route-level code splitting. This gives the transition loader a real chunk to
@@ -28,6 +29,7 @@ function App() {
         </Routes>
         <Campaign />
       </PageTransition>
+      <LiveChat />
     </GlobalProvider>
   );
 }
