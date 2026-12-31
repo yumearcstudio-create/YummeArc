@@ -11,7 +11,6 @@ const About = () => {
   const { hash } = useLocation();
   const {setIsFormOpen}=useContext(ContextAPI);
   useEffect(() => {
-    document.title='About YumeArc Studio | Meet & Verify Our Artists';
     const frame = requestAnimationFrame(() => {
       if (hash) {
         const target = document.getElementById(hash.slice(1));

@@ -21,7 +21,7 @@ const faqs=[
 ];
 export default function Service(){
   const {setIsFormOpen}=useContext(ContextAPI);
-  useEffect(()=>{document.title='Services | Custom VTuber Models, Rigging & Stream Art | YumeArc';window.scrollTo(0,0);},[]);
+  useEffect(()=>{window.scrollTo(0,0);},[]);
   return <div className="ya-page ya-services"><MainNav/><CommissionForm/>
     <main className="ya-wrap">
       <section className="ya-inner-hero ya-service-intro ya-split-intro"><h1>Build a world<br/>that feels <em>like you.</em></h1><div><p className="ya-lead">From custom VTuber models and rigging to emotes and fully illustrated stream worlds, choose what your next chapter needs.</p><div className="ya-actions"><button className="ya-button" onClick={()=>setIsFormOpen(true)}>Discuss your idea ↗</button><Link className="ya-outline" to="/portfolio">See our work</Link></div><nav className="ya-anchor-nav" aria-label="Service categories">{services.map(s=><a href={'#'+s.id} key={s.id}>{s.title} ↓</a>)}</nav></div></section>

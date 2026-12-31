@@ -14,7 +14,6 @@ export default function Home() {
   const { hash } = useLocation();
   const start = () => setIsFormOpen(true);
   useEffect(() => {
-    document.title = 'YumeArc Studio | Custom VTuber Models & Artwork';
     const frame=requestAnimationFrame(()=>hash?document.getElementById(hash.slice(1))?.scrollIntoView():window.scrollTo(0,0));
     return ()=>cancelAnimationFrame(frame);
   }, [hash]);

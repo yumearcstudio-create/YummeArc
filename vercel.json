@@ -1,10 +1,11 @@
 {
-  "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/portfolio", "destination": "/index.html" },
-    { "source": "/service", "destination": "/index.html" },
-    { "source": "/commission", "destination": "/index.html" },
-    { "source": "/com", "destination": "/index.html" }
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/comission", "destination": "/commission", "permanent": true },
+    { "source": "/com", "destination": "/commission", "permanent": true }
   ]
 }

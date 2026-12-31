@@ -24,7 +24,7 @@ const terms=[
 export default function Comission(){
   const {setIsFormOpen}=useContext(ContextAPI);
   const sale=useSale();
-  useEffect(()=>{document.title='How to Commission | YumeArc Studio';window.scrollTo(0,0);},[]);
+  useEffect(()=>{window.scrollTo(0,0);},[]);
   return <div className="ya-page ya-commission"><MainNav/><CommissionForm/>
     <main className="ya-wrap">
       <section className="ya-feature-hero">

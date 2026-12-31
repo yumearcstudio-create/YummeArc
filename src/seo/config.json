@@ -1,0 +1,59 @@
+{
+  "origin": "https://www.yumearc.com",
+  "siteName": "YumeArc Studio",
+  "image": {
+    "path": "/artwork/hearth-beyond-storm.webp",
+    "alt": "A Hearth Beyond the Storm, a handcrafted floating-island environment illustration by YumeArc Studio",
+    "width": 1600,
+    "height": 900
+  },
+  "pages": {
+    "/": {
+      "title": "Custom VTuber Models & Live2D Rigging | YumeArc Studio",
+      "description": "Commission a custom VTuber model, Live2D rigging, PNGTuber or stream artwork. YumeArc Studio creates original art around your character and lore."
+    },
+    "/portfolio": {
+      "title": "VTuber Models & Artwork Portfolio | YumeArc Studio",
+      "description": "Explore YumeArc Studio's custom VTuber models, character illustrations, emotes, chibi panels, stream screens and behind-the-scenes artwork."
+    },
+    "/service": {
+      "title": "VTuber Art, Rigging & Stream Asset Services | YumeArc Studio",
+      "description": "Explore custom Live2D artwork and rigging, PNGTubers, 3D models, emotes, banners, stream panels, screens and animations for your VTuber debut or upgrade."
+    },
+    "/commission": {
+      "title": "How to Commission VTuber Artwork | YumeArc Studio",
+      "description": "Learn how to commission custom VTuber artwork at YumeArc Studio, from sharing your character ideas and requesting a quote to design, feedback and delivery."
+    },
+    "/about": {
+      "title": "Meet Our VTuber Artists | YumeArc Studio",
+      "description": "Meet and verify YumeArc Studio's artists, discover our collaborative creative process and explore how we make original artwork for VTubers and streamers."
+    },
+    "/privacy": {
+      "title": "Privacy Policy | YumeArc Studio",
+      "description": "How YumeArc Studio handles your website, commission inquiry and live chat information, and how to contact us about privacy."
+    }
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.yumearc.com/#organization",
+        "name": "YumeArc Studio",
+        "alternateName": "YumeArc",
+        "url": "https://www.yumearc.com/",
+        "logo": "https://www.yumearc.com/brand-logo.png",
+        "email": "studio@yumearc.com",
+        "sameAs": ["https://x.com/YumeArcStudio"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.yumearc.com/#website",
+        "url": "https://www.yumearc.com/",
+        "name": "YumeArc Studio",
+        "alternateName": "YumeArc",
+        "publisher": {"@id": "https://www.yumearc.com/#organization"}
+      }
+    ]
+  }
+}
