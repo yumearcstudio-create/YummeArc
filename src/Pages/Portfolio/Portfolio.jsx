@@ -53,7 +53,7 @@ export default function Portfolio(){
   const [item,setItem] = useState(null);
   const {setIsFormOpen} = useContext(ContextAPI);
   const {hash}=useLocation();
-  useEffect(() => { document.title="Portfolio | Custom VTuber Artwork | YumeArc"; const frame=requestAnimationFrame(()=>hash?document.getElementById(hash.slice(1))?.scrollIntoView():window.scrollTo(0,0));return ()=>cancelAnimationFrame(frame); }, [hash]);
+  useEffect(() => { const frame=requestAnimationFrame(()=>hash?document.getElementById(hash.slice(1))?.scrollIntoView():window.scrollTo(0,0));return ()=>cancelAnimationFrame(frame); }, [hash]);
   return <div className="ya-page"><MainNav/><CommissionForm/>
     <main className="ya-wrap"><section className="ya-inner-hero ya-split-intro"><h1>Every world has<br/>its own <em>story.</em></h1><div><p className="ya-lead">Browse our character commissions, channel assets, screens and illustrations. Select any project for a closer look.</p><nav className="ya-anchor-nav" aria-label="Portfolio sections">{groups.map(g => <a key={g.id} href={'#'+g.id}>{g.title} ↓</a>)}</nav></div></section>
     {groups.map(group => <GallerySection key={group.id} group={group} open={setItem}/>)}

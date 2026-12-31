@@ -1,0 +1,53 @@
+// Run after npm run build; no network or extra dependencies required.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { metadataFor, config } = require('../src/seo/metadata');
+const root = path.resolve(__dirname, '../build');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const escape = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const titles = new Set();
+const descriptions = new Set();
+
+for (const route of Object.keys(config.pages)) {
+  const { title, meta, canonical, schema } = metadataFor(route);
+  const html = read(route === '/' ? 'index.html' : route.slice(1) + '.html');
+  const head = html.split(/<\/head>/i)[0];
+  assert.ok(head.includes(`<title>${escape(title)}</title>`), route + ' title');
+  assert.equal((head.match(/<title>/gi) || []).length, 1, route + ' title count');
+  assert.ok(head.includes(`<link rel="canonical" href="${canonical}" data-yume-seo>`), route + ' canonical');
+  assert.equal((head.match(/rel="canonical"/g) || []).length, 1, route + ' canonical count');
+  for (const [key, value] of Object.entries(meta)) {
+    const [attribute, name] = key.split(/:(.*)/s);
+    const marker = `<meta ${attribute}="${name}"`;
+    assert.equal(head.split(marker).length, 2, route + ' ' + name + ' count');
+    assert.ok(head.includes(`${marker} content="${escape(value)}" data-yume-seo>`), route + ' ' + name);
+  }
+  const schemaTags = [...head.matchAll(/<script type="application\/ld\+json" data-yume-seo>(.*?)<\/script>/g)];
+  assert.equal(schemaTags.length, schema ? 1 : 0, route + ' schema count');
+  if (schema) assert.deepEqual(JSON.parse(schemaTags[0][1]), schema);
+  assert.ok(!/<meta[^>]+name="robots"[^>]+noindex/i.test(head), route + ' indexable');
+  titles.add(title);
+  descriptions.add(meta['name:description']);
+  if (route !== '/privacy') assert.ok(html.includes('<div id="root"></div>') && /<script[^>]+src="\/static\/js\//.test(html), route + ' React entry');
+  console.log('PASS metadata:', route);
+}
+assert.equal(titles.size, Object.keys(config.pages).length);
+assert.equal(descriptions.size, titles.size);
+assert.deepEqual([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), Object.keys(config.pages).map(route => config.origin + route));
+assert.match(read('robots.txt'), /^User-agent: \*\nAllow: \/\n\nSitemap: https:\/\/www\.yumearc\.com\/sitemap\.xml\n$/);
+assert.match(read('404.html'), /name="robots" content="noindex"/);
+assert.equal(read('privacy.html').split('</head>')[1], fs.readFileSync(path.resolve(__dirname, '../public/privacy.html'), 'utf8').split('</head>')[1], 'Privacy policy body unchanged');
+assert.ok(fs.statSync(path.join(root, config.image.path.slice(1))).size > 0);
+assert.ok(fs.statSync(path.join(root, 'brand-logo.png')).size > 0);
+assert.ok(fs.readFileSync(path.join(root, 'brand-logo.png')).equals(fs.readFileSync(path.resolve(__dirname, '../src/Assets/Images/logo1.png'))));
+const vercel = require('../vercel.json');
+assert.equal(vercel.cleanUrls, true);
+assert.equal(vercel.trailingSlash, false);
+assert.equal(vercel.outputDirectory, 'build');
+assert.deepEqual(vercel.redirects, ['/comission', '/com'].map(source => ({ source, destination: '/commission', permanent: true })));
+assert.equal(vercel.rewrites, undefined, 'No homepage fallback rewrite');
+assert.equal(metadataFor('/portfolio/').canonical, config.origin + '/portfolio');
+assert.equal(metadataFor('/some-missing-page').meta['name:robots'], 'noindex');
+assert.equal(metadataFor('/some-missing-page').canonical, null);
+console.log('PASS sitemap, robots, 404, canonical normalization, media and Vercel redirect configuration.');
