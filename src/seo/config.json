@@ -100,6 +100,57 @@
         ]
       }
     },
+    "/pngtuber-commission": {
+      "title": "Custom PNGTuber Commissions & Reactive Avatars | YumeArc Studio",
+      "description": "Commission hand-drawn PNGTuber artwork for your stream, with idle and speaking states, custom expressions and character designs. Ask YumeArc Studio for a quote.",
+      "image": {
+        "path": "/artwork/lunari-blue-pngtuber.webp",
+        "alt": "Lunari Blue, a hand-drawn full-body PNGTuber avatar with blue hair and a star-themed hoodie",
+        "width": 809,
+        "height": 1600
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://www.yumearc.com/pngtuber-commission#service",
+            "name": "Custom PNGTuber Commissions",
+            "serviceType": "Custom PNGTuber avatar art and reactive image states",
+            "url": "https://www.yumearc.com/pngtuber-commission",
+            "provider": {
+              "@type": "Organization",
+              "@id": "https://www.yumearc.com/#organization",
+              "name": "YumeArc Studio",
+              "url": "https://www.yumearc.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.yumearc.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Services",
+                "item": "https://www.yumearc.com/service"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "PNGTuber commissions",
+                "item": "https://www.yumearc.com/pngtuber-commission"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "/privacy": {
       "title": "Privacy Policy | YumeArc Studio",
       "description": "How YumeArc Studio handles your website, commission inquiry and live chat information, and how to contact us about privacy."

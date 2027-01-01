@@ -6,9 +6,11 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const ModelCommissionContent = require('../src/Pages/ModelCommission/ModelCommissionContent');
 const Live2DRiggingContent = require('../src/Pages/Live2DRigging/Live2DRiggingContent');
+const PNGTuberCommissionContent = require('../src/Pages/PNGTuberCommission/PNGTuberCommissionContent');
 const prerenderRoutes = {
   '/vtuber-model-commission': [ModelCommissionContent, 'ya-model-commission'],
-  '/live2d-rigging': [Live2DRiggingContent, 'ya-live2d-rigging']
+  '/live2d-rigging': [Live2DRiggingContent, 'ya-live2d-rigging'],
+  '/pngtuber-commission': [PNGTuberCommissionContent, 'ya-pngtuber-commission']
 };
 const buildDir = path.resolve(__dirname, '../build');
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
