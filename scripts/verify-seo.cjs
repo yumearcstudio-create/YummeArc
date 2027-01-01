@@ -42,7 +42,21 @@ for (const route of Object.keys(config.pages)) {
       assert.match(body, /How much does a custom VTuber model cost\?/);
       for (const asset of ['starlight-encore.webp', 'velvet-stray.webp', 'velvet-stray-rig.mp4', 'velvet-stray-rig-poster.webp'])
         assert.ok(fs.statSync(path.join(root, 'artwork', asset)).size > 0, 'Model page asset: ' + asset);
+      assert.match(body, /href="\/live2d-rigging"/);
       console.log('PASS pre-rendered model commission content, FAQ, links and assets');
+    } else if (route === '/live2d-rigging') {
+      const body = html.split('</head>')[1];
+      assert.match(body, /<div id="root"><div class="ya-page ya-live2d-rigging ya-model-static">/);
+      assert.match(body, /<h1>Live2D rigging <em>commissions\.<\/em><\/h1>/);
+      assert.equal((body.match(/<h1>/g) || []).length, 1);
+      assert.match(body, /<video[^>]+controls/);
+      assert.match(body, /src="\/artwork\/velvet-stray-rig\.mp4"/);
+      assert.match(body, /href="\/vtuber-model-commission"/);
+      assert.match(body, /href="mailto:studio@yumearc.com\?subject=Live2D%20rigging%20commission"/);
+      assert.match(body, /Can you rig artwork made by another artist\?/);
+      assert.match(body, /layered PSD/);
+      assert.ok(schema['@graph'].some(item => item['@type'] === 'Service' && item.url === canonical));
+      console.log('PASS pre-rendered rigging page, video, FAQ, quote and cross-links');
     } else {
       assert.ok(html.includes('<div id="root"></div>'), route + ' empty React root');
     }

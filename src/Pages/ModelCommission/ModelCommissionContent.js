@@ -61,7 +61,7 @@ function ModelCommissionContent({ LinkComponent, onRequest } = {}) {
     h('section', { className: 'ya-section ya-model-options', 'aria-labelledby': 'model-options-title' },
       h('div', { className: 'ya-section-head' }, h('div', null, h('h2', { id: 'model-options-title' }, 'Build the model ', h('em', null, 'you need.')), h('p', null, 'Choose a complete Live2D commission or commission only the parts you need.'))),
       h('div', { className: 'ya-model-options-grid' }, options.map(([title, description]) => h('article', { key: title }, h('h3', null, title), h('p', null, description)))),
-      h('div', { className: 'ya-actions' }, request('Discuss your model ↗'), link('/service', 'ya-text-link', 'Explore all services ↗'))),
+      h('div', { className: 'ya-actions' }, request('Discuss your model ↗'), link('/live2d-rigging', 'ya-text-link', 'Already have art? Explore rigging ↗'), link('/service', 'ya-text-link', 'Explore all services ↗'))),
     h('section', { className: 'ya-section ya-commission-steps', 'aria-labelledby': 'model-steps-title' },
       h('div', null, h('h2', { id: 'model-steps-title' }, 'From your lore ', h('em', null, 'to Live2D.')), h('p', null, 'Your character develops with you, with progress shared throughout the agreed stages.'), link('/commission', 'ya-text-link', 'Full commission process and terms ↗')),
       h('ol', null, steps.map(([title, description], index) => h('li', { key: title }, h('span', { 'aria-hidden': true }, String(index + 1).padStart(2, '0')), h('div', null, h('h3', null, title), h('p', null, description)))))),
