@@ -151,6 +151,57 @@
         ]
       }
     },
+    "/twitch-emotes-badges": {
+      "title": "Custom Twitch Emotes & Subscriber Badges | YumeArc Studio",
+      "description": "Commission custom Twitch emotes, animated reactions and subscriber badges designed around your character and community. Explore YumeArc artwork and request a quote.",
+      "image": {
+        "path": "/artwork/furry-13-piece-emote-set.webp",
+        "alt": "A custom 13-piece illustrated Twitch emote collection with a range of expressive character reactions",
+        "width": 1600,
+        "height": 900
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://www.yumearc.com/twitch-emotes-badges#service",
+            "name": "Custom Twitch Emotes & Subscriber Badges",
+            "serviceType": "Custom static and animated emotes and subscriber badge illustrations",
+            "url": "https://www.yumearc.com/twitch-emotes-badges",
+            "provider": {
+              "@type": "Organization",
+              "@id": "https://www.yumearc.com/#organization",
+              "name": "YumeArc Studio",
+              "url": "https://www.yumearc.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.yumearc.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Services",
+                "item": "https://www.yumearc.com/service"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Twitch emotes & badges",
+                "item": "https://www.yumearc.com/twitch-emotes-badges"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "/privacy": {
       "title": "Privacy Policy | YumeArc Studio",
       "description": "How YumeArc Studio handles your website, commission inquiry and live chat information, and how to contact us about privacy."

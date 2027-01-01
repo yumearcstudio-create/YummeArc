@@ -537,3 +537,17 @@ body:has(dialog[open]){overflow:hidden}
   .ya-pngtuber-commission .ya-model-intro h1{max-width:none}
   .ya-pngtuber-commission .ya-png-comparison{padding:18px}
 }
+
+/* Twitch emotes and badges landing page only. */
+.ya-twitch-emotes .ya-model-hero{padding-block:40px 54px}
+.ya-twitch-emotes .ya-model-intro h1{max-width:15ch}
+.ya-twitch-emotes .ya-emote-art{margin:0;min-width:0}
+.ya-twitch-emotes .ya-emote-art img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--ya-line)}
+.ya-twitch-emotes .ya-emote-art figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 0;color:var(--ya-muted);font-size:.84rem}
+.ya-twitch-emotes .ya-emote-art figcaption strong{color:var(--ya-paper)}
+.ya-twitch-emotes .ya-emote-badges .ya-emote-art{max-width:460px}
+@media(max-width:760px){
+  .ya-twitch-emotes .ya-model-hero{padding-block:20px 26px}
+  .ya-twitch-emotes .ya-model-intro h1{max-width:none}
+  .ya-twitch-emotes .ya-emote-badges .ya-emote-art{order:2;max-width:none}
+}

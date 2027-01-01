@@ -74,6 +74,22 @@ for (const route of Object.keys(config.pages)) {
       assert.ok(schema['@graph'].some(item => item['@type'] === 'Service' && item.url === canonical));
       assert.ok(schema['@graph'].some(item => item['@type'] === 'BreadcrumbList' && item.itemListElement[2].item === canonical));
       console.log('PASS pre-rendered PNGTuber page, artwork, FAQ, quote and cross-links');
+    } else if (route === '/twitch-emotes-badges') {
+      const body = html.split('</head>')[1];
+      assert.match(body, /<div id="root"><div class="ya-page ya-twitch-emotes ya-model-static">/);
+      assert.match(body, /<h1>Custom Twitch <em>emotes &amp; badges\.<\/em><\/h1>/);
+      assert.equal((body.match(/<h1>/g) || []).length, 1);
+      assert.match(body, /href="\/portfolio#identity"/);
+      assert.match(body, /href="mailto:studio@yumearc.com\?subject=Emotes%20and%20badges%20commission"/);
+      assert.match(body, /How much do custom Twitch emotes and badges cost\?/);
+      assert.match(body, /Can you make matching subscriber badges\?/);
+      for (const asset of ['furry-13-piece-emote-set.webp', 'error-to-entity-10-badge-set.webp']) {
+        assert.ok(body.includes('src="/artwork/' + asset + '"'));
+        assert.ok(fs.statSync(path.join(root, 'artwork', asset)).size > 0);
+      }
+      assert.ok(schema['@graph'].some(item => item['@type'] === 'Service' && item.url === canonical));
+      assert.ok(schema['@graph'].some(item => item['@type'] === 'BreadcrumbList' && item.itemListElement[2].item === canonical));
+      console.log('PASS pre-rendered Twitch emotes and badges page, artwork, FAQ, quote and links');
     } else {
       assert.ok(html.includes('<div id="root"></div>'), route + ' empty React root');
     }
