@@ -459,3 +459,45 @@ body:has(dialog[open]){overflow:hidden}
   .ya-about-story figure img{height:auto}
 }
 @media(prefers-reduced-motion:reduce){.ya-loading-ring{animation:none}}
+
+/* Dedicated model commission landing page. Existing components stay unchanged. */
+.ya-model-breadcrumb{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.82rem;color:var(--ya-muted);margin:8px 0 0}
+.ya-model-breadcrumb a{color:var(--ya-lavender);text-underline-offset:4px;text-decoration:underline}
+.ya-model-hero{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:center;gap:5%;padding-block:25px 40px}
+.ya-model-intro h1{font-size:clamp(2.55rem,4.5vw,4.45rem);max-width:12ch}
+.ya-model-intro .ya-human{color:var(--ya-paper);margin-top:15px}
+.ya-model-art-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.ya-model-example{min-width:0}
+.ya-model-art{background:#bdb2e0;aspect-ratio:1185/2048;overflow:hidden;border:1px solid var(--ya-line)}
+.ya-model-example:nth-child(2) .ya-model-art{background:#302740}
+.ya-model-art img{display:block;width:100%;height:100%;object-fit:contain}
+.ya-model-example figcaption{display:grid;gap:3px;padding:9px 0;font-size:.84rem;color:var(--ya-muted)}
+.ya-model-example figcaption strong{color:var(--ya-paper);font-size:.92rem}
+.ya-model-rig,.ya-model-price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6%}
+.ya-model-demo{min-width:0}
+.ya-model-demo video{display:block;width:100%;height:auto;aspect-ratio:960/488;background:var(--ya-panel);border:1px solid var(--ya-line)}
+.ya-model-demo figcaption{font-size:.8rem;color:var(--ya-muted);padding-top:10px}
+.ya-model-rig p,.ya-model-price p,.ya-model-options p{color:var(--ya-muted);line-height:1.65;margin-bottom:12px}
+.ya-model-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ya-model-options-grid article{background:var(--ya-panel);padding:23px;border-top:2px solid var(--ya-gold)}
+.ya-model-options-grid h3{font-size:1.1rem;font-weight:720;margin:0 0 12px;line-height:1.4}
+.ya-model-options-grid p{margin:0;font-size:.94rem}
+.ya-model-price{align-items:start}
+.ya-model-price ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--ya-line)}
+.ya-model-price li{padding:13px 0;border-bottom:1px solid var(--ya-line);line-height:1.5;color:var(--ya-muted)}
+.ya-model-price li:before{content:'✦';color:var(--ya-gold);margin-right:11px;font-size:.8em}
+.ya-model-static-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.ya-model-static-nav a{color:var(--ya-lavender);text-decoration:underline}
+.ya-model-static main{padding-top:0}
+@media(max-width:760px){
+  .ya-model-hero,.ya-model-rig,.ya-model-price{grid-template-columns:1fr;gap:21px}
+  .ya-model-hero{padding-block:20px 26px}
+  .ya-model-intro h1{max-width:none;font-size:clamp(2.35rem,8.3vw,3.7rem)}
+  .ya-model-intro .ya-actions{gap:8px;margin-top:17px}
+  .ya-model-intro .ya-actions a,.ya-model-intro .ya-actions button{font-size:.84rem;padding:11px 12px}
+  .ya-model-example figcaption strong{font-size:.82rem}
+  .ya-model-example figcaption span{font-size:.72rem}
+  .ya-model-options-grid{grid-template-columns:1fr;gap:12px}
+  .ya-model-options-grid article{padding:17px}
+  .ya-model-rig .ya-model-demo{order:2}
+}

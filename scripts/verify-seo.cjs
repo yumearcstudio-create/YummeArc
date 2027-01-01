@@ -29,7 +29,24 @@ for (const route of Object.keys(config.pages)) {
   assert.ok(!/<meta[^>]+name="robots"[^>]+noindex/i.test(head), route + ' indexable');
   titles.add(title);
   descriptions.add(meta['name:description']);
-  if (route !== '/privacy') assert.ok(html.includes('<div id="root"></div>') && /<script[^>]+src="\/static\/js\//.test(html), route + ' React entry');
+  if (route !== '/privacy') {
+    assert.ok(/<script[^>]+src="\/static\/js\//.test(html), route + ' React entry');
+    if (route === '/vtuber-model-commission') {
+      const body = html.split('</head>')[1];
+      assert.match(body, /<div id="root"><div class="ya-page ya-model-commission ya-model-static">/);
+      assert.match(body, /<h1>Custom VTuber <em>model commissions\.<\/em><\/h1>/);
+      assert.equal((body.match(/<h1>/g) || []).length, 1);
+      assert.match(body, /<video[^>]+controls/);
+      assert.match(body, /href="\/portfolio#characters"/);
+      assert.match(body, /href="mailto:studio@yumearc.com\?subject=/);
+      assert.match(body, /How much does a custom VTuber model cost\?/);
+      for (const asset of ['starlight-encore.webp', 'velvet-stray.webp', 'velvet-stray-rig.mp4', 'velvet-stray-rig-poster.webp'])
+        assert.ok(fs.statSync(path.join(root, 'artwork', asset)).size > 0, 'Model page asset: ' + asset);
+      console.log('PASS pre-rendered model commission content, FAQ, links and assets');
+    } else {
+      assert.ok(html.includes('<div id="root"></div>'), route + ' empty React root');
+    }
+  }
   console.log('PASS metadata:', route);
 }
 assert.equal(titles.size, Object.keys(config.pages).length);

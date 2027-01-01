@@ -4,11 +4,11 @@ import { ContextAPI } from "../GlobalProvider/ContextAPI";
 import { useSale } from "../components/Campaign";
 
 const initial = { name:"", email:"", contactMethod:"email", handle:"", commissionType:"", budget:"", currency:"USD", rigging:false, commercialRights:false, idea:"", lore:"" };
-export default function CommissionForm() {
+export default function CommissionForm({defaultCommissionType = ""} = {}) {
   const { isFormOpen, setIsFormOpen } = useContext(ContextAPI);
   const [status,setStatus] = useState({type:"",message:""});
   const [loading,setLoading] = useState(false);
-  const [formData,setFormData] = useState(initial);
+  const [formData,setFormData] = useState(() => ({...initial, commissionType:defaultCommissionType}));
   const dialog = useRef(null);
   const sale = useSale();
   const dismiss = () => { if (!loading) setIsFormOpen(false); };
@@ -49,7 +49,7 @@ export default function CommissionForm() {
 
       .then(() => {
         setStatus({type:"success",message:"Your request has been sent! We’ll be in touch using your preferred contact method."});
-        setFormData(initial);
+        setFormData({...initial, commissionType:defaultCommissionType});
       })
       .catch(() => setStatus({type:"error",message:"Your request could not be sent. Please try again or email studio@yumearc.com."}))
       .finally(() => setLoading(false));

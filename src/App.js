@@ -13,6 +13,7 @@ const Home = lazy(() => import("./Pages/Home/Home"));
 const Portfolio = lazy(() => import("./Pages/Portfolio/Portfolio"));
 const Comission = lazy(() => import("./Pages/ComissionPage/Comission"));
 const Service = lazy(() => import("./Pages/Service/Service"));
+const ModelCommission = lazy(() => import("./Pages/ModelCommission/ModelCommission"));
 const About = lazy(() => import("./Pages/About/About"));
 function LegacyCommissionRedirect() {
   const { search, hash } = useLocation();
@@ -37,6 +38,7 @@ function App() {
           <Route path="/portfolio" element={<Portfolio/>}/>
           <Route path="/commission" element={<Comission/>}/>
           <Route path="/service" element={<Service/>}/>
+          <Route path="/vtuber-model-commission" element={<ModelCommission/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/com" element={<LegacyCommissionRedirect/>}/>
           <Route path="/comission" element={<LegacyCommissionRedirect/>}/>

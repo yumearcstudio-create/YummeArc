@@ -13,7 +13,8 @@ function metadataFor(pathname) {
     };
   }
   const canonical = config.origin + path;
-  const image = config.origin + config.image.path;
+  const imageDetails = page.image || config.image;
+  const image = config.origin + imageDetails.path;
   return {
     title: page.title,
     canonical,
@@ -25,16 +26,16 @@ function metadataFor(pathname) {
       'property:og:description': page.description,
       'property:og:url': canonical,
       'property:og:image': image,
-      'property:og:image:alt': config.image.alt,
-      'property:og:image:width': String(config.image.width),
-      'property:og:image:height': String(config.image.height),
+      'property:og:image:alt': imageDetails.alt,
+      'property:og:image:width': String(imageDetails.width),
+      'property:og:image:height': String(imageDetails.height),
       'name:twitter:card': 'summary_large_image',
       'name:twitter:title': page.title,
       'name:twitter:description': page.description,
       'name:twitter:image': image,
-      'name:twitter:image:alt': config.image.alt
+      'name:twitter:image:alt': imageDetails.alt
     },
-    schema: path === '/' ? config.schema : null
+    schema: path === '/' ? config.schema : (page.schema || null)
   };
 }
 

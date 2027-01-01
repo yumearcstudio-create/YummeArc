@@ -28,6 +28,42 @@
       "title": "Meet Our VTuber Artists | YumeArc Studio",
       "description": "Meet and verify YumeArc Studio's artists, discover our collaborative creative process and explore how we make original artwork for VTubers and streamers."
     },
+    "/vtuber-model-commission": {
+      "title": "Custom VTuber Model Commissions & Live2D Rigging | YumeArc Studio",
+      "description": "Commission original 2D VTuber model art and Live2D rigging built around your character and lore. Explore our model portfolio and request a custom quote.",
+      "image": {
+        "path": "/artwork/starlight-encore.webp",
+        "alt": "Starlight Encore, a custom purple and cyan 2D VTuber model by YumeArc Studio",
+        "width": 1185,
+        "height": 2048
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://www.yumearc.com/vtuber-model-commission#service",
+            "name": "Custom VTuber Model Commissions",
+            "serviceType": "Custom 2D VTuber model art and Live2D rigging",
+            "url": "https://www.yumearc.com/vtuber-model-commission",
+            "provider": {
+              "@type": "Organization",
+              "@id": "https://www.yumearc.com/#organization",
+              "name": "YumeArc Studio",
+              "url": "https://www.yumearc.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yumearc.com/"},
+              {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.yumearc.com/service"},
+              {"@type": "ListItem", "position": 3, "name": "VTuber models", "item": "https://www.yumearc.com/vtuber-model-commission"}
+            ]
+          }
+        ]
+      }
+    },
     "/privacy": {
       "title": "Privacy Policy | YumeArc Studio",
       "description": "How YumeArc Studio handles your website, commission inquiry and live chat information, and how to contact us about privacy."

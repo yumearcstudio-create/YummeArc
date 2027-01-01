@@ -51,7 +51,7 @@ export default function Home() {
       </section>
       <ProcessShowcase/>
       <section className="ya-wrap ya-section ya-services-home">
-        <div><h2>Every part of<br/>your <em>next arc.</em></h2><p className="ya-lead">Preparing for a debut or refreshing your stream? Commission a single piece or create a matching set of assets.</p><Link className="ya-text-link" to="/service">All services ↗</Link></div>
+        <div><h2>Every part of<br/>your <em>next arc.</em></h2><p className="ya-lead">Preparing for a debut or refreshing your stream? Commission a single piece or create a matching set of assets.</p><div className="ya-actions"><Link className="ya-text-link" to="/service">All services ↗</Link><Link className="ya-text-link" to="/vtuber-model-commission">VTuber model commissions ↗</Link></div></div>
         <div className="ya-service-rows">
           {[
             ['Character models','Live2D artwork & rigging, 3D models, PNGTubers and chibi characters.','/portfolio#characters','starlight-encore.webp'],
