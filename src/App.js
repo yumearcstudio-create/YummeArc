@@ -16,6 +16,7 @@ const Service = lazy(() => import("./Pages/Service/Service"));
 const ModelCommission = lazy(() => import("./Pages/ModelCommission/ModelCommission"));
 const Live2DRigging = lazy(() => import("./Pages/Live2DRigging/Live2DRigging"));
 const PNGTuberCommission = lazy(() => import("./Pages/PNGTuberCommission/PNGTuberCommission"));
+const TwitchEmotesBadges = lazy(() => import("./Pages/TwitchEmotesBadges/TwitchEmotesBadges"));
 const About = lazy(() => import("./Pages/About/About"));
 function LegacyCommissionRedirect() {
   const { search, hash } = useLocation();
@@ -43,6 +44,7 @@ function App() {
           <Route path="/vtuber-model-commission" element={<ModelCommission/>}/>
           <Route path="/live2d-rigging" element={<Live2DRigging/>}/>
           <Route path="/pngtuber-commission" element={<PNGTuberCommission/>}/>
+          <Route path="/twitch-emotes-badges" element={<TwitchEmotesBadges/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/com" element={<LegacyCommissionRedirect/>}/>
           <Route path="/comission" element={<LegacyCommissionRedirect/>}/>
