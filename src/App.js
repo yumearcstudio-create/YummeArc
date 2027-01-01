@@ -5,6 +5,7 @@ import PageTransition from "./components/PageTransition";
 import Seo from "./seo/Seo";
 import Campaign from "./components/Campaign";
 import LiveChat from "./components/LiveChat";
+import AdvertisingPreferences from "./components/AdvertisingPreferences";
 import "./yumearc.css";
 
 // Route-level code splitting. This gives the transition loader a real chunk to
@@ -53,6 +54,7 @@ function App() {
         <Campaign />
       </PageTransition>
       <LiveChat />
+      <AdvertisingPreferences />
     </GlobalProvider>
   );
 }

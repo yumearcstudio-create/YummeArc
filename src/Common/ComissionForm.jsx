@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import emailjs from "emailjs-com";
 import { ContextAPI } from "../GlobalProvider/ContextAPI";
 import { useSale } from "../components/Campaign";
+import { trackCommissionInquiry } from "../utils/xPixel";
 
 const initial = { name:"", email:"", contactMethod:"email", handle:"", commissionType:"", budget:"", currency:"USD", rigging:false, commercialRights:false, idea:"", lore:"" };
 export default function CommissionForm({defaultCommissionType = "", defaultRigging = false} = {}) {
@@ -10,6 +11,7 @@ export default function CommissionForm({defaultCommissionType = "", defaultRiggi
   const [loading,setLoading] = useState(false);
   const [formData,setFormData] = useState(() => ({...initial, commissionType:defaultCommissionType, rigging:defaultRigging}));
   const dialog = useRef(null);
+  const submitting = useRef(false);
   const sale = useSale();
   const dismiss = () => { if (!loading) setIsFormOpen(false); };
   useEffect(() => {
@@ -23,9 +25,11 @@ export default function CommissionForm({defaultCommissionType = "", defaultRiggi
   };
   const handleSubmit = e => {
     e.preventDefault();
+    if (submitting.current) return;
     if (!formData.name.trim() || !formData.email.trim() || !formData.commissionType.trim() || !formData.idea.trim() || (formData.contactMethod !== "email" && !formData.handle.trim())) {
       setStatus({type:"error",message:"Please fill in the required fields."}); return;
     }
+    submitting.current = true;
     setLoading(true); setStatus({type:"",message:""});
     emailjs
       .send(
@@ -48,11 +52,12 @@ export default function CommissionForm({defaultCommissionType = "", defaultRiggi
       )
 
       .then(() => {
+        trackCommissionInquiry();
         setStatus({type:"success",message:"Your request has been sent! We’ll be in touch using your preferred contact method."});
         setFormData({...initial, commissionType:defaultCommissionType, rigging:defaultRigging});
       })
       .catch(() => setStatus({type:"error",message:"Your request could not be sent. Please try again or email studio@yumearc.com."}))
-      .finally(() => setLoading(false));
+      .finally(() => { submitting.current = false; setLoading(false); });
   };
   return <dialog className="ya-dialog ya-form-dialog" ref={dialog} aria-labelledby="commission-title" onCancel={e => { e.preventDefault(); dismiss(); }} onClick={e => { if (e.target === dialog.current) dismiss(); }}>
     <div className="ya-form-inner">
