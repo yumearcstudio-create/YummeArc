@@ -1,0 +1,53 @@
+.ya-ad-preferences {
+  position: fixed;
+  z-index: 64;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(340px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--ya-line, #493f5e);
+  border-radius: 8px;
+  background: var(--ya-panel, #211d32);
+  color: var(--ya-paper, #f1edf8);
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+  box-shadow: 0 5px 22px #08061370;
+}
+.ya-ad-preferences h2 { font-size: 15px; font-weight: 750; margin: 0 0 6px; }
+.ya-ad-preferences p { margin: 0 0 12px; color: var(--ya-muted, #c1b7cf); }
+.ya-ad-preferences a { color: var(--ya-lavender, #b5a1df); text-decoration: underline; }
+.ya-ad-actions { display: flex; gap: 8px; }
+.ya-ad-preferences button {
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid var(--ya-lavender, #b5a1df);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ya-ad-preferences button:hover { background: var(--ya-twilight, #28213d); }
+.ya-ad-preferences button:focus-visible, .ya-ad-preferences a:focus-visible,
+.ya-ad-preferences:focus-visible, .ya-cookie-link:focus-visible {
+  outline: 2px solid var(--ya-gold, #d4af6a);
+  outline-offset: 3px;
+}
+.ya-footer-grid .ya-cookie-link {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ya-muted, #c1b7cf);
+  font: inherit;
+  font-size: .9rem;
+  margin: 9px 0;
+  text-align: left;
+  cursor: pointer;
+}
+.ya-footer-grid .ya-cookie-link:hover { color: var(--ya-lavender, #b5a1df); }
+body:has(dialog[open], .ya-menu-open, .ya-page-loading) .ya-ad-preferences,
+body[data-ya-chat-active] .ya-ad-preferences { display: none; }
+@media (max-width: 700px) {
+  .ya-ad-preferences { bottom: max(76px, calc(env(safe-area-inset-bottom) + 66px)); }
+}
