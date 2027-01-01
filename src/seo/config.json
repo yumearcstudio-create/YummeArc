@@ -64,6 +64,42 @@
         ]
       }
     },
+    "/live2d-rigging": {
+      "title": "Live2D Rigging Commissions for VTubers | YumeArc Studio",
+      "description": "Commission Live2D rigging for your existing VTuber artwork. Discuss face tracking, movement, physics, expressions and toggles with YumeArc Studio.",
+      "image": {
+        "path": "/artwork/velvet-stray-rig-poster.webp",
+        "alt": "Live2D rigging workspace showing The Velvet Stray VTuber model by YumeArc Studio",
+        "width": 960,
+        "height": 488
+      },
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": "https://www.yumearc.com/live2d-rigging#service",
+            "name": "Live2D Rigging Commissions",
+            "serviceType": "Live2D rigging and VTuber model upgrades",
+            "url": "https://www.yumearc.com/live2d-rigging",
+            "provider": {
+              "@type": "Organization",
+              "@id": "https://www.yumearc.com/#organization",
+              "name": "YumeArc Studio",
+              "url": "https://www.yumearc.com/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yumearc.com/"},
+              {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.yumearc.com/service"},
+              {"@type": "ListItem", "position": 3, "name": "Live2D rigging", "item": "https://www.yumearc.com/live2d-rigging"}
+            ]
+          }
+        ]
+      }
+    },
     "/privacy": {
       "title": "Privacy Policy | YumeArc Studio",
       "description": "How YumeArc Studio handles your website, commission inquiry and live chat information, and how to contact us about privacy."

@@ -501,3 +501,25 @@ body:has(dialog[open]){overflow:hidden}
   .ya-model-options-grid article{padding:17px}
   .ya-model-rig .ya-model-demo{order:2}
 }
+
+/* Live2D rigging landing page: reuse the site's existing typography and cards. */
+.ya-live2d-rigging .ya-rig-hero{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:5%;align-items:center;padding-block:40px 54px}
+.ya-live2d-rigging .ya-rig-intro h1{font-size:clamp(2.6rem,4.65vw,4.45rem);max-width:15ch}
+.ya-live2d-rigging .ya-rig-hero-demo{padding:0;min-width:0}
+.ya-live2d-rigging .ya-rig-hero-demo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.ya-live2d-rigging .ya-rig-hero-demo figcaption strong{color:var(--ya-paper)}
+.ya-live2d-rigging .ya-rig-ready{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:6%}
+.ya-live2d-rigging .ya-rig-ready p{color:var(--ya-muted);line-height:1.65;margin-bottom:12px}
+.ya-live2d-rigging .ya-rig-checklist{background:var(--ya-panel);border-top:2px solid var(--ya-gold);padding:25px;min-width:0}
+.ya-live2d-rigging .ya-rig-checklist h3{font-size:1.1rem;font-weight:720;margin:0 0 13px}
+.ya-live2d-rigging .ya-rig-checklist ul{list-style:none;padding:0;margin:0 0 18px}
+.ya-live2d-rigging .ya-rig-checklist li{color:var(--ya-muted);padding:10px 0;border-top:1px solid var(--ya-line);line-height:1.5}
+.ya-live2d-rigging .ya-rig-checklist li:before{content:'✦';color:var(--ya-gold);margin-right:9px;font-size:.8em}
+@media(max-width:760px){
+  .ya-live2d-rigging .ya-rig-hero,.ya-live2d-rigging .ya-rig-ready{grid-template-columns:1fr;gap:21px}
+  .ya-live2d-rigging .ya-rig-hero{padding-block:20px 26px}
+  .ya-live2d-rigging .ya-rig-intro h1{max-width:none;font-size:clamp(2.35rem,8.3vw,3.7rem)}
+  .ya-live2d-rigging .ya-rig-intro .ya-actions{margin-top:17px;gap:8px}
+  .ya-live2d-rigging .ya-rig-intro .ya-actions a,.ya-live2d-rigging .ya-rig-intro .ya-actions button{font-size:.84rem;padding:11px 12px}
+  .ya-live2d-rigging .ya-rig-checklist{padding:18px}
+}
