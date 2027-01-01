@@ -523,3 +523,17 @@ body:has(dialog[open]){overflow:hidden}
   .ya-live2d-rigging .ya-rig-intro .ya-actions a,.ya-live2d-rigging .ya-rig-intro .ya-actions button{font-size:.84rem;padding:11px 12px}
   .ya-live2d-rigging .ya-rig-checklist{padding:18px}
 }
+
+/* PNGTuber landing page only. Original portrait images are displayed uncropped. */
+.ya-pngtuber-commission .ya-model-intro h1{max-width:14ch}
+.ya-pngtuber-commission .ya-model-art{background:radial-gradient(ellipse at 50% 45%,#c9d1f0,#8b9bc9);aspect-ratio:4/7}
+.ya-pngtuber-commission .ya-model-example:nth-child(2) .ya-model-art{background:radial-gradient(ellipse at 50% 45%,#c6a3af,#675063)}
+.ya-pngtuber-commission .ya-png-comparison{background:var(--ya-panel);border-top:2px solid var(--ya-gold);padding:25px;min-width:0}
+.ya-pngtuber-commission .ya-png-comparison h3{font-size:1.1rem;font-weight:720;margin:0 0 14px}
+.ya-pngtuber-commission .ya-png-comparison dl>div{padding:13px 0;border-top:1px solid var(--ya-line)}
+.ya-pngtuber-commission .ya-png-comparison dt{font-weight:700;margin-bottom:5px;color:var(--ya-paper)}
+.ya-pngtuber-commission .ya-png-comparison dd{margin:0;color:var(--ya-muted);line-height:1.6}
+@media(max-width:760px){
+  .ya-pngtuber-commission .ya-model-intro h1{max-width:none}
+  .ya-pngtuber-commission .ya-png-comparison{padding:18px}
+}

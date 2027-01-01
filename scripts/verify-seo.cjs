@@ -43,6 +43,7 @@ for (const route of Object.keys(config.pages)) {
       for (const asset of ['starlight-encore.webp', 'velvet-stray.webp', 'velvet-stray-rig.mp4', 'velvet-stray-rig-poster.webp'])
         assert.ok(fs.statSync(path.join(root, 'artwork', asset)).size > 0, 'Model page asset: ' + asset);
       assert.match(body, /href="\/live2d-rigging"/);
+      assert.match(body, /href="\/pngtuber-commission"/);
       console.log('PASS pre-rendered model commission content, FAQ, links and assets');
     } else if (route === '/live2d-rigging') {
       const body = html.split('</head>')[1];
@@ -57,6 +58,22 @@ for (const route of Object.keys(config.pages)) {
       assert.match(body, /layered PSD/);
       assert.ok(schema['@graph'].some(item => item['@type'] === 'Service' && item.url === canonical));
       console.log('PASS pre-rendered rigging page, video, FAQ, quote and cross-links');
+    } else if (route === '/pngtuber-commission') {
+      const body = html.split('</head>')[1];
+      assert.match(body, /<div id="root"><div class="ya-page ya-pngtuber-commission ya-model-static">/);
+      assert.match(body, /<h1>Custom PNGTuber <em>commissions\.<\/em><\/h1>/);
+      assert.equal((body.match(/<h1>/g) || []).length, 1);
+      assert.match(body, /href="\/vtuber-model-commission"/);
+      assert.match(body, /href="mailto:studio@yumearc.com\?subject=PNGTuber%20commission"/);
+      assert.match(body, /How much does a custom PNGTuber cost\?/);
+      assert.match(body, /Do I need Live2D rigging for a PNGTuber\?/);
+      for (const asset of ['lunari-blue-pngtuber.webp', 'riven-redtail-pngtuber-mouth-open.png']) {
+        assert.ok(body.includes('src="/artwork/' + asset + '"'));
+        assert.ok(fs.statSync(path.join(root, 'artwork', asset)).size > 0);
+      }
+      assert.ok(schema['@graph'].some(item => item['@type'] === 'Service' && item.url === canonical));
+      assert.ok(schema['@graph'].some(item => item['@type'] === 'BreadcrumbList' && item.itemListElement[2].item === canonical));
+      console.log('PASS pre-rendered PNGTuber page, artwork, FAQ, quote and cross-links');
     } else {
       assert.ok(html.includes('<div id="root"></div>'), route + ' empty React root');
     }
